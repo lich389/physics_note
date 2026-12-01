@@ -2,11 +2,15 @@
 \chapter{Lagrangian力学}
 \section{最小作用量原理}
 \label{sec:princ_least_action}
-物理学从本质上来说是人们为了理解自然世界的规律而发展出来的规律，那么自然而然物理学的终极理想，就是寻找到能够描述整个宇宙中所有规律的终极理论，因此我们需要去构建一个框架，来容纳这种能够描述万事万物的终极理论。从大量的自然界规律中，我们似乎总能够发现，自然界总会按照某个量最小或者最大的方式来进行演化，就如绪论中所提到的Fermat原理一样。那么我们可以以此构建物理学的第一性原理：\textbf{最小作用量原理}（也称Hamiltonian principle），即力学系统存在一个作用量（也称为Action）$\action$，该系统的会按照作用量取极值的路径来运动演化，既可以表示为
+物理学从本质上来说是人们为了理解自然世界的规律而发展出来的规律，那么自然而然物理学的终极理想，就是寻找到能够描述整个宇宙中所有规律的终极理论，因此我们需要去构建一个框架，来容纳这种能够描述万事万物的终极理论。从大量的自然界规律中，我们似乎总能够发现，自然界总会按照某个量最小或者最大的方式来进行演化，就如绪论中所提到的Fermat原理一样。那么我们可以以此构建物理学的第一性原理：
+% \begin{postulate}
+   \textbf{最小作用量原理}（也称Hamiltonian principle），即力学系统存在一个作用量（也称为Action）$\action$，该系统的会按照作用量取极值的路径来运动演化，既可以表示为
 \begin{equation}
     \delta\action[q(t)] = 0\label{eq:1stprinciple}
 \end{equation}
-其中作用量为路径$q(t)$的泛函，而路径则是一个按自由参数时间$t$演化的函数。
+其中作用量为路径$q(t)$的泛函，而路径则是一个按自由参数时间$t$演化的函数。 
+% \end{postulate}
+
 
 此时用来描述路径的$q$则称之为\textbf{广义坐标}，广义坐标不仅仅可以是常用的Cartesian坐标系，也可以表达任意坐标系，包括运动坐标系，甚至有的时候并不一定是真实的空间位置，本质上所有的广义坐标其实是我们在最小作用量原理中需要去求的解。
 
@@ -154,6 +158,7 @@ Galilean变换
 \end{equation}
 
 \begin{figure}[h]
+\centering
     \input{figs/galilean}
 \end{figure}
 
@@ -180,7 +185,9 @@ Galilean变换
 \begin{equation}
     E =  \sum_\alpha^s \frac{\partial\lag}{\partial \dot q_\alpha}\dot q_\alpha -\lag\label{eq:energy}
 \end{equation}
-而对于\eqref{eq:energy}该等式，实际上已经将作为二阶微分方程的运动方程转化为一个一阶的微分方程，带入Lagrangian的经典形式，我们可以解得
+而对于\eqref{eq:energy}该等式，实际上已经将作为二阶微分方程的运动方程转化为一个一阶的微分方程，
+\begin{examplebox}
+带入Lagrangian的经典形式，我们可以解得
 \begin{equation}
     E = \frac{1}{2}m \dot q^2 + V(q)
 \end{equation}
@@ -189,6 +196,7 @@ Galilean变换
     t = \int_{q_1}^{q_2} \sqrt{\frac{m}{2[E-V(q)]}}~\bd q
 \end{equation}
 最终可以反解出路径函数$q(t)$。
+\end{examplebox}
 
 
 \begin{theorem}[N\"other erster Satz]
@@ -210,9 +218,9 @@ Gestattet die erste Variation eine unendliche kontinuierliche Gruppe mit \(q\) w
     |\bd \vec{r}|^2 = \bd x^2 + \bd y^2 + \bd z^2 = \begin{pmatrix}
         \bd x,~\bd y,~\bd z
     \end{pmatrix}\begin{pmatrix}
-        1& & \\
-        & 1& \\ 
-        & & 1
+        1& ~& ~\\
+        ~& 1& ~\\ 
+        ~& ~& 1
     \end{pmatrix}\begin{pmatrix}
          \bd x\\\bd y\\\bd z
     \end{pmatrix}
@@ -302,14 +310,19 @@ Gestattet die erste Variation eine unendliche kontinuierliche Gruppe mit \(q\) w
 \begin{equation}
     \frac{\partial\ham}{\partial p} = \dot{q},\qquad\frac{\partial \ham}{\partial q} = -\dot{p},\qquad \frac{\partial\ham}{\partial t} = -\frac{\partial\lag}{\partial t}
 \end{equation}
-其中如果Lagrangian不显含时间，那么Hamiltonian也不显含时间。对于不显含时间的情形，我们可得到方程组
-\begin{equation}
+其中如果Lagrangian不显含时间，那么Hamiltonian也不显含时间。
+\begin{keyequation}
+对于不显含时间的情形，我们可得到方程组
+    \begin{equation}
     \begin{cases}
-        \frac{\partial\ham}{\partial p} = \dot{q}\\
-        \frac{\partial \ham}{\partial q} = -\dot{p}
+        ~~\frac{\displaystyle \partial\ham}{\displaystyle \partial p} = \dot{q}\\
+        \\
+        ~~\frac{\displaystyle \partial \ham}{\displaystyle \partial q} = -\dot{p}
     \end{cases}
 \end{equation}
 这便是Hamiltonian正则方程组。该方程组同样描述着运动方程，但是与Euler-Lagrange方程不同的是，它将原来的二阶微分方程转化为两个一阶微分方程组，这种形式在面对较为复杂的系统上方便人们进行迭代求解。
+\end{keyequation}
+
 
 值得注意的是，现在Hamiltonian的变量变成了广义坐标以及广义动量，而由广义坐标与广义动量张成的空间称之为\textit{{相空间}}，在相空间中的每一个点上，动量和坐标都是确定的，因此每一个点上都一一对应着系统的一个运动状态。随着时间演化，系统在相空间中也产生出一条一条的轨迹，然而有趣的是，这些描述系统运动的轨迹是不会相交的，这意味着对于某一时刻的系统处于某一运动状态时，下一时刻的运动状态是确定的。如果相空间轨迹出现相交，那么相交点的时刻下系统则会出现两种“未来”。这意味着相空间并不像普通的线性空间一样，而是会存在一定的特殊结构，称之为\textit{辛几何（Sympletic Geometry）}。
 
@@ -347,8 +360,9 @@ Routhian
 如果我们考虑广义动量和广义坐标的Poisson括号，将带入到广义动量和广义坐标到\eqref{eq:poissondef}式中，我们可以发现，Hamiltonina正则方程组还可以写为如下形式
 \begin{equation}
     \begin{cases}
-        \dot q_\alpha = \{ q_\alpha,\ham\}\\
-        \dot p_\alpha = \{p_\alpha, \ham \}
+        ~\dot q_\alpha = \{ q_\alpha,\ham\}\\
+        \\
+        ~\dot p_\alpha = \{p_\alpha, \ham \}
     \end{cases}
 \end{equation}
 而对于广义动量和广义坐标之间做Poisson括号，我们可得

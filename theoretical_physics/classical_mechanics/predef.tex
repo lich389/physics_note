@@ -3,25 +3,72 @@
 \usepackage[UTF8]{ctex}
 % 数学支持
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\newtheorem{definition}{定义}[chapter]
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{siunitx}
+% -- Theorem environment ---
+\theoremstyle{plain}
 \newtheorem{theorem}{定理}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[chapter]
 \newtheorem{example}{例}[chapter]
+\theoremstyle{remark}
 \newtheorem{remark}{注}[chapter]
 % 绘图支持
+\usepackage{graphicx}
+\usepackage{booktabs}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.pathreplacing,patterns,angles,quotes}
+% page layout
+\usepackage{geometry}
+\geometry{a4paper,top=30mm,bottom=30mm,left=30mm,right=30mm}
+\setlength{\parskip}{0.8em}
+\setlength{\parindent}{2em}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{.4pt}
+% color
+\usepackage{xcolor}
+\definecolor{phblue}{HTML}{1F4E79}
+\definecolor{phred}{HTML}{A61B39}
+\definecolor{phgreen}{HTML}{2E7D32}
+
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{examplebox}[1][]{
+    colback=black!3,colframe=black!40,
+    fonttitle=\bfseries,title=Example,
+    boxrule=.5pt, arc=2pt,#1}
+
+\newtcolorbox{postulate}[1][]{
+    colback=phgreen!5,colframe=phgreen,
+    fonttitle=\bfseries,title=Postulate,
+    boxrule=.6pt, arc=2pt,#1}
+
+\newtcolorbox{keyequation}[1][]{
+    colback=phblue!5,colframe=phblue,
+    fonttitle=\bfseries,title=Equation,
+    boxrule=.6pt, arc=2pt,#1}
+
+\newtcolorbox{Remarkbox}[1][]{
+    colback=phred!5,colframe=phred,
+    fonttitle=\bfseries,title=Remark,
+    boxrule=.6pt, arc=2pt,#1}
 
 % 页面和超链接
-\usepackage{geometry}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[colorlinks=true,linkcolor=phblue,citecolor=phgreen,urlcolor=phred]{hyperref}
+\usepackage{cleveref}
 \usepackage{cite}
 \usepackage{bbm}
+
+% Abbrevations
 
 \newcommand{\action}{\mathcal{S}}
 \newcommand{\lag}{\mathcal{L}}
 \newcommand{\ham}{\mathcal{H}}
 \newcommand{\bd}{\mathrm{d}}
-
-\geometry{a4paper,top=30mm,bottom=30mm,left=30mm,right=30mm}
-\setlength{\parskip}{0.8em}
-\setlength{\parindent}{2em}
