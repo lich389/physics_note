@@ -1,19 +1,27 @@
 \chapter{泛函与变分法}
 \label{sec:variation}
-\section{泛函分析}
+
+变分法研究的是“函数的函数”——泛函——的极值问题。物理学中的许多基本规律都可以表述为某个泛函取极值：绪论中的Fermat原理（\ref{sec:fermat}节）要求光程取极值，形式理论中的最小作用量原理（\ref{sec:princ_least_action}节）要求作用量取极值。本附录介绍变分法的基本工具，并求解两个经典问题：最速降线与悬链线。
+
+\section{泛函与第一变分}
 \label{sec:functional}
 
-泛函（functional）简单说就是：“输入一个函数，输出一个数”的映射。当我们输入一个函数 
-f，再输出一个实数或复数F，记为
+泛函（functional）简单说就是：“输入一个函数，输出一个数”的映射。当我们输入一个函数$f$，再输出一个实数或复数$F$，记为
 \begin{equation}
     F:~f\mapsto F[f]
 \end{equation}
-此时函数$f$的具体形式本身就是一种变量。例如定积分就是一种常见的泛函。
-
-设泛函为
+此时函数$f$的具体形式本身就是一种变量。常见的泛函大多具有积分形式，例如曲线的弧长
 \begin{equation}
-    J[y]=\int_a^b F(x,y,y')\,dx,
+    L[y]=\int_a^b\sqrt{1+y'^2}\,\bd x,
 \end{equation}
+以及力学中的作用量$\action[q]=\int_{t_1}^{t_2}\lag(q,\dot q,t)\,\bd t$。
+
+变分法的基本问题是：在所有满足端点条件$y(a)=y_a$、$y(b)=y_b$的函数中，寻找使泛函
+\begin{equation}
+    J[y]=\int_a^b F(x,y,y')\,\bd x
+\end{equation}
+取极值的函数。这里用$F$表示被积函数，以区别于泛函$J$。
+
 给函数 \(y\) 一个微小扰动：
 \begin{equation}
    y_\varepsilon(x)=y(x)+\varepsilon \eta(x),
@@ -29,7 +37,7 @@ f，再输出一个实数或复数F，记为
 =\int_a^b\left(
 \frac{\partial F}{\partial y}\eta
 +\frac{\partial F}{\partial y'}\eta'
-\right)dx.
+\right)\bd x.
 \end{equation}
 对第二项分部积分：
 \begin{equation}
@@ -37,11 +45,34 @@ f，再输出一个实数或复数F，记为
 =\int_a^b\left(
 \frac{\partial F}{\partial y}
 -\frac{\bd}{\bd x}\frac{\partial F}{\partial y'}
-\right)\eta\,dx
+\right)\eta\,\bd x
 +\left[
 \frac{\partial F}{\partial y'}\eta
 \right]_a^b.
 \end{equation}
+
+先考虑固定端点的情形：$y(a),y(b)$给定，则$\eta(a)=\eta(b)=0$，边界项自动为零。极值的必要条件是$\delta J=0$对任意$\eta$成立，即
+\begin{equation}
+    \int_a^b\left(
+\frac{\partial F}{\partial y}
+-\frac{\bd}{\bd x}\frac{\partial F}{\partial y'}
+\right)\eta\,\bd x=0.
+\end{equation}
+由于$\eta$任意，由变分法基本引理：
+
+\begin{theorem}[变分法基本引理]
+设$g(x)$在$[a,b]$上连续。若对任意满足$\eta(a)=\eta(b)=0$的光滑函数$\eta$都有
+$\int_a^b g(x)\eta(x)\,\bd x=0$，则$g(x)\equiv 0$。
+\end{theorem}
+
+即得Euler--Lagrange方程
+\begin{keyequation}
+\begin{equation}
+    \frac{\partial F}{\partial y}
+-\frac{\bd}{\bd x}\left(\frac{\partial F}{\partial y'}\right)=0.
+\end{equation}
+\end{keyequation}
+这是泛函取极值的必要条件，其解称为驻值函数（extremal）。正文中由最小作用量原理导出运动方程的过程，正是这一推导在$\lag(q,\dot q,t)$上的应用。
 
 如果端点不固定，即 \(y(a),y(b)\) 可以变化，则边界项也必须为零：
 \begin{equation}
@@ -55,37 +86,352 @@ f，再输出一个实数或复数F，记为
 \qquad
 \left.\frac{\partial F}{\partial y'}\right|_{x=b}=0.
 \end{equation}
-更一般地，若端点满足某种约束，则边界项与约束条件共同给出相应的边界条件。则可得Euler-Lagrange方程：
+更一般地，若端点满足某种约束（例如端点被限制在某条曲线上滑动），则边界项与约束条件共同给出相应的横截条件。
+
+\subsection{多个未知函数}
+
+若泛函依赖多个函数$y_1(x),\dots,y_n(x)$：
 \begin{equation}
-    \frac{\partial F}{\partial y}
--\frac{\bd}{\bd x}\left(\frac{\partial F}{\partial y'}\right)=0
+    J[y_1,\dots,y_n]=\int_a^b F(x,y_1,\dots,y_n,y_1',\dots,y_n')\,\bd x,
 \end{equation}
+则对每个$y_i$独立变分，得到$n$个Euler--Lagrange方程
+\begin{equation}
+    \frac{\partial F}{\partial y_i}
+-\frac{\bd}{\bd x}\frac{\partial F}{\partial y_i'}=0,
+\qquad i=1,\dots,n.
+\end{equation}
+多自由度系统的Lagrange方程组正是这一情形：每个广义坐标对应一个独立的方程。
+
+\subsection{不显含自变量：Beltrami恒等式}
+
+若$F$不显含$x$，即$F=F(y,y')$，则沿驻值函数有守恒量。事实上，
+\begin{equation}
+    \frac{\bd}{\bd x}\left(F-y'\frac{\partial F}{\partial y'}\right)
+=\frac{\partial F}{\partial y}y'+\frac{\partial F}{\partial y'}y''
+-y''\frac{\partial F}{\partial y'}-y'\frac{\bd}{\bd x}\frac{\partial F}{\partial y'}
+=y'\left(\frac{\partial F}{\partial y}-\frac{\bd}{\bd x}\frac{\partial F}{\partial y'}\right)=0,
+\end{equation}
+最后一步用了Euler--Lagrange方程。于是得到Beltrami恒等式
+\begin{keyequation}
+\begin{equation}
+    F-y'\frac{\partial F}{\partial y'}=C.
+\end{equation}
+\end{keyequation}
+它是Euler--Lagrange方程的一个首次积分，把二阶方程降为一阶，在求解最速降线、悬链线等问题时非常有用。在力学中，$\lag$不显含时间时对应的守恒量正是能量（Hamiltonian）。
+
+\subsection{高阶导数}
 
 若泛函依赖高阶导数：
 \begin{equation}
-    J[y]=\int_a^b F(x,y,y',y'',\dots,y^{(n)})\,dx,
+    J[y]=\int_a^b F(x,y,y',y'',\dots,y^{(n)})\,\bd x,
 \end{equation}
-则欧拉–拉格朗日方程为
+反复分部积分可得Euler--Lagrange方程
 \begin{equation}
     \frac{\partial F}{\partial y}
 -\frac{\bd}{\bd x}\frac{\partial F}{\partial y'}
 +\frac{\bd^2}{\bd x^2}\frac{\partial F}{\partial y''}
 -\cdots
-+(-1)^n\frac{\bd^n}{\bd x^n}\frac{\partial F}{\partial y^{(n)}}=0
++(-1)^n\frac{\bd^n}{\bd x^n}\frac{\partial F}{\partial y^{(n)}}=0.
 \end{equation}
+此时边界项包含$\eta,\eta',\dots,\eta^{(n-1)}$的端点值，固定端点问题需要同时给定函数及其直到$n-1$阶导数的端点值。
 
-\section{最降速线}
+\subsection{第二变分与极值判定}
+
+$\delta J=0$只是驻值条件，与微积分中$f'(x)=0$类似，并不能保证极小值。将$J[y+\varepsilon\eta]$展开到$\varepsilon^2$项，得到第二变分
+\begin{equation}
+    \delta^2 J=\int_a^b\left(
+\frac{\partial^2 F}{\partial y^2}\eta^2
++2\frac{\partial^2 F}{\partial y\,\partial y'}\eta\eta'
++\frac{\partial^2 F}{\partial y'^2}\eta'^2
+\right)\bd x.
+\end{equation}
+极小值要求$\delta^2 J\ge 0$。由此可得Legendre必要条件：
+\begin{equation}
+    \frac{\partial^2 F}{\partial y'^2}\ge 0
+\end{equation}
+沿驻值函数处处成立（极大值则要求$\le 0$）。完整的极值判定还需Jacobi共轭点条件等，此处不展开。
+
+\section{约束变分问题}
+\label{sec:isoperimetric}
+
+许多实际问题要求在附加约束下求泛函极值。典型的是等周问题（isoperimetric problem）：在积分约束
+\begin{equation}
+    K[y]=\int_a^b G(x,y,y')\,\bd x=l
+\end{equation}
+下求$J[y]$的极值。例如悬链线问题就是在链长固定的约束下求重力势能最小。
+
+\begin{theorem}[Lagrange乘子法则]
+设$y$是$J$在约束$K=l$下的极值函数，且$\delta K\neq 0$。则存在常数$\lambda$，使得$y$是增广泛函
+\begin{equation}
+    J[y]+\lambda K[y]=\int_a^b\bigl(F+\lambda G\bigr)\,\bd x
+\end{equation}
+的无条件驻值函数，即满足
+\begin{equation}
+    \frac{\partial (F+\lambda G)}{\partial y}
+-\frac{\bd}{\bd x}\frac{\partial (F+\lambda G)}{\partial y'}=0.
+\end{equation}
+\end{theorem}
+
+该方程与约束$K=l$联立，即可确定$y$与乘子$\lambda$。这一框架与正文约束系统一节（\ref{sec:constraint}节）中完整约束的Lagrange乘子法完全平行；乘子往往具有物理意义，例如悬链线问题中与张力相关的量。
+
+\section{最速降线}
+\label{sec:brachistochrone}
+
+最速降线问题是变分法的经典问题：在竖直平面内，质点从$A$点沿光滑曲线无摩擦地滑到较低的$B$点，问曲线取什么形状时下滑时间最短？该问题由Johann Bernoulli于1696年公开提出，Newton、Leibniz、l'Hôpital与Jakob Bernoulli各自给出了解答。
+
+取$A$为原点，$x$水平向右，$y$竖直向下。由能量守恒，质点下落高度$y$时的速率为$v=\sqrt{2gy}$，故总时间为
+\begin{equation}
+    T[y]=\int\frac{\bd s}{v}
+=\int_0^{x_B}\sqrt{\frac{1+y'^2}{2gy}}\,\bd x.
+\end{equation}
+被积函数$F=\sqrt{(1+y'^2)/(2gy)}$不显含$x$，可用Beltrami恒等式：
+\begin{equation}
+    F-y'\frac{\partial F}{\partial y'}
+=\frac{1}{\sqrt{2gy(1+y'^2)}}=C.
+\end{equation}
+整理得
+\begin{equation}
+    y(1+y'^2)=\frac{1}{2gC^2}\equiv 2a,
+\end{equation}
+其中$a$为正常数。这就是最速降线满足的微分方程：曲线上每点的高度与切线倾角满足$y/\cos^2\alpha=2a$（$\tan\alpha=y'$）。
+
+引入参数$\theta$，令
+\begin{equation}
+    y=a(1-\cos\theta),\qquad x=a(\theta-\sin\theta),
+\end{equation}
+则$y'=\frac{\bd y/\bd\theta}{\bd x/\bd\theta}=\frac{\sin\theta}{1-\cos\theta}$，代入可验证
+\begin{equation}
+    y(1+y'^2)=a(1-\cos\theta)\cdot\frac{2}{1-\cos\theta}=2a.
+\end{equation}
+这正是\textbf{摆线}（cycloid）——半径为$a$的圆沿直线滚动时圆周上一点的轨迹。参数$a$与$\theta$的范围由端点$B$的位置确定。注意$\theta\to 0$时$y'\to\infty$，即最速降线在起点处切线竖直：质点先近乎自由下落以尽快获得速度，再“贴着”摆线滑向终点。
+
+\begin{remark}[Bernoulli的光学类比]
+Bernoulli本人的解法借用了Fermat原理：把质点看作在折射率连续变化的介质中传播的光，速率$v=\sqrt{2gy}$对应光速。由Snell定律$\sin\beta/v=\text{const}$（$\beta$为切线与竖直方向的夹角，$\sin\beta=1/\sqrt{1+y'^2}$），立即得到$\sin\beta/\sqrt{2gy}=C$，与上面由Beltrami恒等式得到的方程等价。最速降线与光线折射的统一，正是变分法威力的早期展示。
+\end{remark}
 
 \section{悬链线}
+\label{sec:catenary}
+
+一条均匀柔软链条两端固定，在重力作用下自然下垂，其平衡形状称为悬链线。Galileo曾猜测它是抛物线，但正确答案需要变分法。
+
+设链条线密度为$\rho$，形状为$y(x)$（$y$竖直向上），两端固定于$(x_1,y_1)$与$(x_2,y_2)$，链长为$L$。平衡构型使重力势能
+\begin{equation}
+    U[y]=\int_{x_1}^{x_2}\rho g\,y\sqrt{1+y'^2}\,\bd x
+\end{equation}
+在链长约束
+\begin{equation}
+    \int_{x_1}^{x_2}\sqrt{1+y'^2}\,\bd x=L
+\end{equation}
+下取最小。这是上一节的约束变分问题：引入Lagrange乘子$\lambda$，增广泛函的被积函数为
+\begin{equation}
+    F=(\rho g y+\lambda)\sqrt{1+y'^2}.
+\end{equation}
+$F$不显含$x$，由Beltrami恒等式
+\begin{equation}
+    F-y'\frac{\partial F}{\partial y'}
+=\frac{\rho g y+\lambda}{\sqrt{1+y'^2}}=C.
+\end{equation}
+记$c=\lambda/(\rho g)$，$a=C/(\rho g)$，则
+\begin{equation}
+    y+c=a\sqrt{1+y'^2}.
+\end{equation}
+分离变量：
+\begin{equation}
+    \frac{\bd y}{\sqrt{(y+c)^2/a^2-1}}=\bd x,
+\end{equation}
+积分得$\operatorname{arcosh}\frac{y+c}{a}=\frac{x-b}{a}$，即
+\begin{keyequation}
+\begin{equation}
+    y=a\cosh\frac{x-b}{a}-c.
+\end{equation}
+\end{keyequation}
+这就是悬链线方程。三个常数$a,b,c$由两端点位置与链长约束共同确定。
+
+从受力角度可以验证这一结果：链条各处张力沿切线方向，设$\alpha$为切线与水平方向的夹角，水平方向力平衡给出张力的水平分量$T\cos\alpha=\text{const}$，这正对应Beltrami恒等式给出的守恒量；竖直方向张力的变化平衡链元重力，最终同样导出双曲余弦形状。
+
+\begin{remark}
+悬链线倒置后是理想的拱形：此时拱内只有压力而无弯矩，Gaudí的建筑设计以及St. Louis的Gateway Arch都利用了这一性质。同样的数学结构还出现在等周问题（定长围线围出最大面积，解为圆弧）与旋转曲面最小面积问题（解为悬链面）中。
+\end{remark}
 
 \chapter{Legendre变换}
 \label{sec:legendre}
+
+Legendre变换是一种改变函数自变量的方法：它不改变函数所携带的信息，而是把描述函数的变量从“位置”换成“斜率”。在分析力学中，它正是把Lagrangian对广义速度$\dot q$的依赖换成Hamiltonian对广义动量$p$的依赖的桥梁（见\ref{sec:cannoical_eqs}节）；在热力学中，它则给出内能、焓、自由能等热力学势之间的转换。本章从数学上系统地介绍这一变换。
+
+\section{定义与几何图像}
+
+\begin{definition}[Legendre变换]
+设$f(x)$在区间上二阶连续可微且严格凸，即$f''(x)>0$。则映射
+\begin{equation}
+    p=f'(x)
+\end{equation}
+严格单调，从而可逆，记其反函数为$x=x(p)$。定义$f$的Legendre变换为
+\begin{equation}
+    f^*(p)=p\,x(p)-f\bigl(x(p)\bigr).
+\end{equation}
+\end{definition}
+
+几何上，曲线$y=f(x)$在点$(x,f(x))$处的切线为
+\begin{equation}
+    y=f(x)+f'(x)(X-x)=pX-\bigl[px-f(x)\bigr],
+\end{equation}
+其中$p=f'(x)$。可见切线在纵轴上的截距恰为$-f^*(p)$。因此Legendre变换的实质是：不再用点$(x,f(x))$描述曲线，而是用其全体切线——以斜率$p$为自变量、以截距$-f^*(p)$为函数值——来描述同一条曲线。对于严格凸函数，曲线是其切线族的上包络，两种描述完全等价。
+
+对定义式求微分，利用$p=f'(x)$可得
+\begin{equation}
+    \bd f^*=x\,\bd p+p\,\bd x-f'(x)\,\bd x=x\,\bd p,
+\end{equation}
+即
+\begin{keyequation}
+\begin{equation}
+    x=\frac{\bd f^*}{\bd p},\qquad
+    f(x)+f^*(p)=px,\qquad p=f'(x).
+\end{equation}
+这组对偶关系是Legendre变换的核心：原函数与新函数的导数互为反变量。
+\end{keyequation}
+
+\begin{example}
+设$f(x)=\frac{1}{2}ax^2$（$a>0$），则$p=ax$，$x=p/a$，于是
+\begin{equation}
+    f^*(p)=p\cdot\frac{p}{a}-\frac{1}{2}a\left(\frac{p}{a}\right)^2=\frac{p^2}{2a}.
+\end{equation}
+这正是力学中动能$\frac{1}{2}m\dot q^2$经Legendre变换变为$\frac{p^2}{2m}$的原型。
+\end{example}
+
+\begin{example}
+设$f(x)=e^x$，则$p=e^x$，$x=\ln p$（$p>0$），于是
+\begin{equation}
+    f^*(p)=p\ln p-p.
+\end{equation}
+\end{example}
+
+\begin{theorem}[对合性]
+若$f$二阶连续可微且$f''>0$，则$(f^*)^*=f$，即Legendre变换是对合（involution）：做两次变换回到原函数。
+\end{theorem}
+
+\begin{proof}
+由$\bd f^*/\bd p=x$知$f^*$的导数的反函数恰为$p=p(x)$，且
+\begin{equation}
+    (f^*)^*(x)=x\,p(x)-f^*\bigl(p(x)\bigr)=xp-\bigl[px-f(x)\bigr]=f(x).
+\end{equation}
+\end{proof}
+
+此外，由$x=f^{*\prime}(p)$与$p=f'(x)$互为反函数，求导可得二阶导数关系
+\begin{equation}
+    f''(x)\,f^{*\prime\prime}(p)=1,
+\end{equation}
+故$f$严格凸当且仅当$f^*$严格凸，变换在凸函数类内部封闭。
+
+\section{凸性与Legendre--Fenchel变换}
+
+上述定义要求$f$可微且严格凸。对一般的函数（甚至不凸、不可微的函数），可以用上确界给出推广。
+
+\begin{definition}[Legendre--Fenchel变换]
+设$f:\mathbb R^n\to\mathbb R\cup\{+\infty\}$，定义其凸共轭（convex conjugate）为
+\begin{equation}
+    f^*(p)=\sup_{x}\bigl[\,p\cdot x-f(x)\,\bigr].
+\end{equation}
+\end{definition}
+
+几何上，$f^*(p)$仍由斜率为$p$的支撑直线确定。当$f$可微且严格凸时，上确界在满足$p=\nabla f(x)$的$x$处达到，两种定义一致；当$f$不凸时，$f^*$只保留$f$的凸包络的信息，此时对合性不再成立，但总有$f^{**}\le f$，且$f^{**}$是$f$的下凸包络（即不超过$f$的最大凸函数）。
+
+由定义直接得到Fenchel--Young不等式
+\begin{equation}
+    f(x)+f^*(p)\ge p\cdot x,
+\end{equation}
+等号成立当且仅当$p$是$f$在$x$处的次梯度（可微时即$p=\nabla f(x)$）。力学中的关系$\lag+\ham=p\dot q$正是该不等式取等号的情形。
+
+Legendre变换还是反序的：若$f\le g$，则$f^*\ge g^*$。这与其“取支撑直线”的几何图像一致：函数越大，同斜率的支撑线截距越小。
+
+\section{多变量情形与退化}
+
+设$f(x_1,\dots,x_n)$二阶连续可微，令
+\begin{equation}
+    p_i=\frac{\partial f}{\partial x_i},\qquad
+    f^*(p)=\sum_{i=1}^n p_i x_i-f(x),
+\end{equation}
+其中$x=x(p)$由$p=\nabla f(x)$反解。由反函数定理，局部可解的充要条件是Hessian矩阵非退化：
+\begin{equation}
+    \det\left(\frac{\partial^2 f}{\partial x_i\partial x_j}\right)\neq 0.
+\end{equation}
+此时仍有
+\begin{equation}
+    x_i=\frac{\partial f^*}{\partial p_i},\qquad
+    \frac{\partial^2 f}{\partial x_i\partial x_j}\,
+    \frac{\partial^2 f^*}{\partial p_j\partial p_k}=\delta_{ik},
+\end{equation}
+即两个Hessian矩阵互为逆矩阵，对合性$(f^*)^*=f$依然成立。
+
+若Hessian退化，则$p=\nabla f(x)$不能反解出全部$x$，动量之间出现约束，Legendre变换不再是一一对应。
+
+\begin{example}[退化情形]
+设$f(x,y)=\frac{1}{2}(x-y)^2$，则
+\begin{equation}
+    p_x=x-y,\qquad p_y=-(x-y),
+\end{equation}
+Hessian的行列式为零，且动量恒满足约束$p_x+p_y=0$。此时只能确定$x-y$，而不能分别确定$x$与$y$。
+\end{example}
+
+\begin{remark}
+在力学中，若Lagrangian对速度的Hessian
+$\det\bigl(\partial^2\lag/\partial\dot q_i\partial\dot q_j\bigr)=0$，
+则系统称为奇异（singular）系统，Legendre变换退化，相空间上出现约束。这类系统（如电磁场、相对论性粒子、规范理论）需要Dirac约束Hamiltonian方法处理：约束分为第一类与第二类，分别对应规范自由度与需要引入Dirac括号的自由度。
+\end{remark}
+
+还可以只对部分变量做Legendre变换，其余变量保持不变，称为部分Legendre变换。力学中对循环坐标对应的速度做部分变换即得Routhian，它介于Lagrangian与Hamiltonian之间，可用于运动方程的降维（见Hamiltonian力学一章中Routhian的讨论）。
+
+\section{在分析力学中的应用}
+
+分析力学中最重要的应用是从Lagrangian到Hamiltonian的过渡。设$\lag(q,\dot q,t)$满足正则性条件
+\begin{equation}
+    \det\left(\frac{\partial^2\lag}{\partial\dot q_i\partial\dot q_j}\right)\neq 0,
+\end{equation}
+则可由$p_i=\partial\lag/\partial\dot q_i$反解出$\dot q=\dot q(q,p,t)$，定义
+\begin{keyequation}
+\begin{equation}
+    \ham(q,p,t)=\sum_{i=1}^n p_i\dot q_i-\lag(q,\dot q,t),
+    \qquad p_i=\frac{\partial\lag}{\partial\dot q_i}.
+\end{equation}
+\end{keyequation}
+对$\ham$求全微分，$\bd\dot q$项因$p_i=\partial\lag/\partial\dot q_i$而相消：
+\begin{equation}
+    \bd\ham=\sum_i\dot q_i\,\bd p_i-\sum_i\frac{\partial\lag}{\partial q_i}\,\bd q_i-\frac{\partial\lag}{\partial t}\,\bd t.
+\end{equation}
+代入Euler--Lagrange方程$\partial\lag/\partial q_i=\dot p_i$，与$\bd\ham$按$(q,p,t)$展开的形式比较，即得Hamilton正则方程
+\begin{equation}
+    \dot q_i=\frac{\partial\ham}{\partial p_i},\qquad
+    \dot p_i=-\frac{\partial\ham}{\partial q_i},\qquad
+    \frac{\partial\ham}{\partial t}=-\frac{\partial\lag}{\partial t}.
+\end{equation}
+可见Legendre变换把位形空间中的二阶Euler--Lagrange方程换成相空间中的一阶正则方程组，而物理内容不变；对合性则保证可以从$\ham$出发经逆变换回到$\lag$。
+
+\begin{example}[非相对论粒子]
+$\lag=\frac{1}{2}m\dot q^2-V(q)$，则$p=m\dot q$，
+\begin{equation}
+    \ham=p\dot q-\lag=\frac{p^2}{2m}+V(q),
+\end{equation}
+即通常的机械能。
+\end{example}
+
+\begin{example}[相对论性自由粒子]
+$\lag=-mc^2\sqrt{1-\dot q^2/c^2}$，则
+\begin{equation}
+    p=\frac{m\dot q}{\sqrt{1-\dot q^2/c^2}},\qquad
+    \ham=p\dot q-\lag=\sqrt{p^2c^2+m^2c^4}.
+\end{equation}
+注意此时$\lag\neq T-V$，但$\ham$仍等于能量，这说明“Hamiltonian等于动能加势能”并非普遍结论，而是$\lag=T-V$且$T$为速度二次齐次式时的特例（由Euler齐次函数定理，$\sum_i\dot q_i\,\partial T/\partial\dot q_i=2T$，故$\ham=2T-(T-V)=T+V$）。
+\end{example}
+
+\begin{remark}[热力学中的Legendre变换]
+热力学势之间的转换同样是（部分）Legendre变换。以内能$U(S,V)$为例，其微分为$\bd U=T\,\bd S-p\,\bd V$，故$S$的共轭变量为$T$，$V$的共轭变量为$-p$。对$S$做变换得Helmholtz自由能$F=U-TS$（以$T$换$S$）；对$V$做变换得焓$H=U+pV$（以$-p$换$V$）；同时变换两者得Gibbs自由能$G=U-TS+pV$。各热力学势的自然变量与Maxwell关系，均可由Legendre变换的对偶关系统一导出。
+\end{remark}
+
 \chapter{Lie代数基础}
 \label{sec:lie}
 
 
 \chapter{辛结构}
-\label{sec:sympletic}
+\label{sec:symplectic}
 
 辛结构是流形上的一类闭非退化 \(2\)-形式，为哈密顿力学、经典力学与几何量子化提供基本几何框架。与黎曼几何不同，辛几何在局部没有曲率型不变量，这由达布定理体现。
 

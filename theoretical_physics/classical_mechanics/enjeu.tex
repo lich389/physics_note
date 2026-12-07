@@ -1,4 +1,76 @@
 \part{物理问题}
+\section{质点运动学}
+
+对于一个在三维空间不受约束的质点而言，其Lagrangian可以描述为
+\begin{equation}
+    \lag = \frac{1}{2}m\dot{\vec{r}}^2 - V(\vec{r})
+\end{equation}
+这时其速度矢量可以在具体坐标系中展开，例如我们最常用的直角坐标系，也称为Cartesian坐标系，在该坐标系下，质点粒子的位移可以用$(x,~y,~z)$三个相互正交的坐标来描述。那么，质点粒子无穷小位移矢量模方可以表示为
+\begin{equation}
+    |\bd \vec{r}|^2 = \bd x^2 + \bd y^2 + \bd z^2 = \begin{pmatrix}
+        \bd x,~\bd y,~\bd z
+    \end{pmatrix}\begin{pmatrix}
+        1& & \\
+        & ~~1& \\ 
+        & & ~~1
+    \end{pmatrix}\begin{pmatrix}
+         \bd x\\\bd y\\\bd z
+    \end{pmatrix}
+\end{equation}
+那么自然对于速度，我们可以利用上式获得位移矢量在此坐标系下的时间导数，带入到Lagrangian即为
+\begin{equation}
+    \lag = \frac{1}{2} m  (\dot x^2 +\dot y^2 + \dot z^2) - V(x,y,z)
+\end{equation}
+在此参考系中，我们可以对各个方向去求解运动方程，得
+\begin{equation}
+    % \begin{split}
+        m\ddot x =- \frac{\partial V}{\partial x},~~~~%\\
+          m\ddot y =- \frac{\partial V}{\partial y},~~~~%\\
+            m\ddot z =- \frac{\partial V}{\partial z}
+    % \end{split}
+\end{equation}
+此时，我们考虑质点粒子的广义动量
+\begin{equation}
+    p_x = \frac{\partial\lag}{\partial \dot x} = m\dot x，~~~~ p_y = \frac{\partial\lag}{\partial \dot y} = m\dot y，~~~~ p_z = \frac{\partial\lag}{\partial \dot z} = m\dot z
+\end{equation}
+
+当我们考虑质点在$x-y$平面上存在一定得圆周运动时，可以用柱坐标系来描述质点的运动，也就是在$x,~y$平面用半径$r$与方位角$\phi$来描述，即$\vec{r} = (r,~\phi,~z)$。
+那么柱坐标系下的无穷小的位移矢量模方可以表示为
+\begin{equation}
+    |\bd\vec{r}|^2 = \bd r ^2 + r^2 \bd \phi^2 + \bd z ^2
+\end{equation}
+利用该微分得到速度项，带入到Lagrangian中，我们可得
+\begin{equation}
+    \lag = \frac{1}{2} m  (\dot r^2 +r^2\dot \phi^2 + \dot z^2) - V(r,\phi,z)
+\end{equation}
+那么可得运动方程
+\begin{align}
+    % \begin{split}
+        &m(\ddot r - r\dot\phi^2) = -\frac{\partial V}{\partial r}\\
+        &mr(r\ddot \phi + 2\dot r \dot\phi)  = -\frac{\partial V}{\partial \phi}\\
+        &m\ddot z = -\frac{\partial V}{\partial z}
+    % \end{split}
+\end{align}
+而对于广义动量，我们有
+\begin{equation}
+    p_r  = m\dot r,~~~~~~~~
+    p_\phi = mr^2\dot\phi ,~~~~~~~~
+    p_z = m\dot z
+\end{equation}
+其中对于方位角相对应的广义动量$p_\phi$，其量纲与普通的动量不同，比其他动量多一个长度的量纲。而$p_\phi$正是质点的角动量$L=mr^2\dot\phi$。
+
+
+球坐标系
+\begin{equation}
+    \lag = \frac{1}{2} m  (\dot r^2 +r^2\dot \theta^2 + r^2\sin^2\theta \dot \phi^2)
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+ \input{figs/naturacoord}
+    \caption{Caption}
+    \label{fig:naturacoord}
+\end{figure}
 
 \chapter{多体问题}
 
@@ -72,7 +144,7 @@
 \section{多维简谐振动}
 
 \section{连续介质力学}
-\label{sec:continuity field}
+\label{sec:continuum}
 
 \section{应力与应变张量}
 
