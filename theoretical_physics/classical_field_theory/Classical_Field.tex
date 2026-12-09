@@ -699,18 +699,1925 @@ Gaussian Units
 \chapter{矢量分析}
 \label{app:vector_analysis}
 
+矢量分析是场论的数学语言。无论是流体中的速度场、密度场，还是电磁学中的电场、磁场，最终都要用标量场和矢量场来描述。本章把后续常用的矢量微分、矢量积分和几个基本积分定理集中整理一遍，重点放在几何意义和物理应用上，而不追求严格的数学证明。
+
 \section{梯度、散度与旋度}
+\label{app:grad_div_curl}
+
+\subsection{标量场与矢量场}
+在三维欧氏空间中，标量场是给每一点 \(\boldsymbol x\) 指定一个数值的函数
+\[
+    \phi=\phi(\boldsymbol x)=\phi(x,y,z),
+\]
+而矢量场是给每一点指定一个矢量的函数
+\[
+    \boldsymbol A=\boldsymbol A(\boldsymbol x)
+    =A_x(\boldsymbol x)\hat{\boldsymbol e}_x
+    +A_y(\boldsymbol x)\hat{\boldsymbol e}_y
+    +A_z(\boldsymbol x)\hat{\boldsymbol e}_z.
+\]
+本章采用Einstein求和约定：同一项中重复出现的指标自动求和。例如
+\[
+    \boldsymbol A=A_i\hat{\boldsymbol e}_i
+    \equiv\sum_{i=1}^{3}A_i\hat{\boldsymbol e}_i.
+\]
+
+两个矢量的点积和叉积分别为
+\begin{equation}
+    \boldsymbol a\cdot\boldsymbol b=a_ib_i,
+    \qquad
+    (\boldsymbol a\times\boldsymbol b)_i
+    =\epsilon_{ijk}a_jb_k,
+\end{equation}
+其中 \(\epsilon_{ijk}\) 是Levi-Civita符号，满足
+\[
+    \epsilon_{123}=1,
+    \qquad
+    \epsilon_{ijk}=-\epsilon_{jik}
+    =\epsilon_{jki}.
+\]
+由此可得三重积
+\begin{equation}
+    \boldsymbol a\cdot(\boldsymbol b\times\boldsymbol c)
+    =\epsilon_{ijk}a_ib_jc_k.
+\end{equation}
+叉积满足反交换律
+\[
+    \boldsymbol a\times\boldsymbol b
+    =-\boldsymbol b\times\boldsymbol a,
+\]
+而两个Levi-Civita符号的乘积满足
+\begin{equation}
+    \epsilon_{ijk}\epsilon_{ilm}
+    =\delta_{jl}\delta_{km}
+    -\delta_{jm}\delta_{kl}.
+\end{equation}
+这个恒等式在推导矢量恒等式时非常有用。
+
+\subsection{方向导数与梯度}
+设 \(\phi(\boldsymbol x)\) 是标量场。沿某个单位方向 \(\hat{\boldsymbol n}\) 的方向导数定义为
+\begin{equation}
+    \frac{\bd\phi}{\bd s}\bigg|_{\hat{\boldsymbol n}}
+    =\lim_{\epsilon\to0}
+    \frac{\phi(\boldsymbol x+\epsilon\hat{\boldsymbol n})
+    -\phi(\boldsymbol x)}{\epsilon}.
+\end{equation}
+由全微分
+\begin{equation}
+    \bd\phi
+    =\frac{\partial\phi}{\partial x}\bd x
+    +\frac{\partial\phi}{\partial y}\bd y
+    +\frac{\partial\phi}{\partial z}\bd z
+    =\nabla\phi\cdot\bd\boldsymbol x
+\end{equation}
+可知
+\begin{equation}
+    \frac{\bd\phi}{\bd s}\bigg|_{\hat{\boldsymbol n}}
+    =\hat{\boldsymbol n}\cdot\nabla\phi.
+\end{equation}
+因此，梯度 \(\nabla\phi\) 的方向是标量场增加最快的方向，其大小等于最大的方向导数：
+\begin{equation}
+    |\nabla\phi|
+    =\max_{\hat{\boldsymbol n}}
+    \frac{\bd\phi}{\bd s}\bigg|_{\hat{\boldsymbol n}}.
+\end{equation}
+在直角坐标中，
+\begin{equation}
+    \nabla\phi
+    =\frac{\partial\phi}{\partial x}\hat{\boldsymbol e}_x
+    +\frac{\partial\phi}{\partial y}\hat{\boldsymbol e}_y
+    +\frac{\partial\phi}{\partial z}\hat{\boldsymbol e}_z.
+\end{equation}
+若把 \(\phi(\boldsymbol x)=C\) 看成等值面，则 \(\nabla\phi\) 是该等值面的法向量。例如 \(\phi=r=\sqrt{x^2+y^2+z^2}\) 时，
+\begin{equation}
+    \nabla r=\frac{\boldsymbol r}{r}=\hat{\boldsymbol r},
+\end{equation}
+这正是径向单位矢量。
+
+\subsection{通量与散度}
+设 \(\boldsymbol A\) 是矢量场，\(S\) 是一块有向曲面。通过 \(S\) 的通量定义为
+\begin{equation}
+    \Phi=\int_S\boldsymbol A\cdot\bd\boldsymbol S,
+\end{equation}
+其中 \(\bd\boldsymbol S=\hat{\boldsymbol n}\,\bd S\)，\(\hat{\boldsymbol n}\) 是曲面的单位法向量。通量描述矢量场“穿过”曲面的多少，例如流速场通过某一截面的流量，或电场通过某一曲面的电通量。
+
+考虑包围一点 \(\boldsymbol x\) 的小体积 \(V\)，其边界为 \(\partial V\)。散度定义为通量密度：
+\begin{equation}
+    \nabla\cdot\boldsymbol A
+    =\lim_{V\to0}\frac{1}{V}
+    \oiint_{\partial V}\boldsymbol A\cdot\bd\boldsymbol S.
+\end{equation}
+若 \(\nabla\cdot\boldsymbol A>0\)，该点附近有矢量场的“源”；若 \(\nabla\cdot\boldsymbol A<0\)，则有“汇”；若处处为零，则称 \(\boldsymbol A\) 为无散场。直角坐标下
+\begin{equation}
+    \nabla\cdot\boldsymbol A
+    =\frac{\partial A_x}{\partial x}
+    +\frac{\partial A_y}{\partial y}
+    +\frac{\partial A_z}{\partial z}.
+\end{equation}
+例如位置矢量 \(\boldsymbol A=\boldsymbol r=(x,y,z)\) 满足
+\begin{equation}
+    \nabla\cdot\boldsymbol r=3,
+\end{equation}
+说明空间每一点都是矢量场 \(\boldsymbol r\) 的源。
+
+\subsection{环量与旋度}
+设 \(C\) 是一条有向曲线。矢量场沿 \(C\) 的环量定义为
+\begin{equation}
+    \Gamma=\int_C\boldsymbol A\cdot\bd\boldsymbol l.
+\end{equation}
+考虑过一点 \(\boldsymbol x\)、法向为 \(\hat{\boldsymbol n}\) 的小曲面 \(S\)，其边界为 \(\partial S\)。旋度在该法向上的分量定义为环量密度：
+\begin{equation}
+    (\nabla\times\boldsymbol A)\cdot\hat{\boldsymbol n}
+    =\lim_{S\to0}\frac{1}{S}
+    \oint_{\partial S}\boldsymbol A\cdot\bd\boldsymbol l.
+\end{equation}
+旋度描述矢量场在局部的旋转趋势。直角坐标下
+\begin{equation}
+    \nabla\times\boldsymbol A
+    =
+    \begin{vmatrix}
+        \hat{\boldsymbol e}_x & \hat{\boldsymbol e}_y & \hat{\boldsymbol e}_z\\
+        \partial_x & \partial_y & \partial_z\\
+        A_x & A_y & A_z
+    \end{vmatrix}.
+\end{equation}
+例如刚性旋转的速度场
+\[
+    \boldsymbol v=\boldsymbol\omega\times\boldsymbol r
+\]
+满足
+\begin{equation}
+    \nabla\times\boldsymbol v=2\boldsymbol\omega,
+\end{equation}
+其中 \(\boldsymbol\omega\) 是角速度矢量。这说明旋度确实刻画了局部的旋转。
+
+\subsection{Laplace算子与矢量恒等式}
+Laplace算子定义为
+\begin{equation}
+    \nabla^2
+    =\nabla\cdot\nabla
+    =\frac{\partial^2}{\partial x^2}
+    +\frac{\partial^2}{\partial y^2}
+    +\frac{\partial^2}{\partial z^2}.
+\end{equation}
+对标量场 \(\phi\)，
+\begin{equation}
+    \nabla^2\phi
+    =\frac{\partial^2\phi}{\partial x^2}
+    +\frac{\partial^2\phi}{\partial y^2}
+    +\frac{\partial^2\phi}{\partial z^2},
+\end{equation}
+而对矢量场 \(\boldsymbol A\)，其Laplacian按分量定义：
+\begin{equation}
+    \nabla^2\boldsymbol A
+    =\nabla(\nabla\cdot\boldsymbol A)
+    -\nabla\times(\nabla\times\boldsymbol A).
+\end{equation}
+
+常用的矢量恒等式有
+\begin{equation}
+\begin{aligned}
+    &\nabla(fg)=f\nabla g+g\nabla f,\\
+    &\nabla\cdot(f\boldsymbol A)
+    =f\nabla\cdot\boldsymbol A
+    +\boldsymbol A\cdot\nabla f,\\
+    &\nabla\times(f\boldsymbol A)
+    =f\nabla\times\boldsymbol A
+    +\nabla f\times\boldsymbol A,\\
+    &\nabla\cdot(\boldsymbol A\times\boldsymbol B)
+    =\boldsymbol B\cdot(\nabla\times\boldsymbol A)
+    -\boldsymbol A\cdot(\nabla\times\boldsymbol B),\\
+    &\nabla\times(\boldsymbol A\times\boldsymbol B)
+    =(\boldsymbol B\cdot\nabla)\boldsymbol A
+    -(\boldsymbol A\cdot\nabla)\boldsymbol B
+    +\boldsymbol A(\nabla\cdot\boldsymbol B)
+    -\boldsymbol B(\nabla\cdot\boldsymbol A),\\
+    &\nabla(\boldsymbol A\cdot\boldsymbol B)
+    =(\boldsymbol A\cdot\nabla)\boldsymbol B
+    +(\boldsymbol B\cdot\nabla)\boldsymbol A
+    +\boldsymbol A\times(\nabla\times\boldsymbol B)
+    +\boldsymbol B\times(\nabla\times\boldsymbol A).
+\end{aligned}
+\end{equation}
+此外还有两个非常重要的恒等式：
+\begin{equation}
+    \nabla\cdot(\nabla\times\boldsymbol A)=0,
+    \qquad
+    \nabla\times(\nabla f)=0.
+\end{equation}
+它们说明：旋度场一定是无散的，梯度场一定是无旋的。反过来，在单连通区域内，
+\begin{equation}
+    \nabla\times\boldsymbol A=0
+    \quad\Longrightarrow\quad
+    \boldsymbol A=-\nabla\phi,
+\end{equation}
+即无旋场可以写成某个标量势的梯度；而
+\begin{equation}
+    \nabla\cdot\boldsymbol B=0
+    \quad\Longrightarrow\quad
+    \boldsymbol B=\nabla\times\boldsymbol A,
+\end{equation}
+即无散场可以写成某个矢量势的旋度。这两条结论在后面引入电势和磁矢势时会反复用到。
+
+\subsection{正交曲线坐标系}
+在正交曲线坐标 \((q_1,q_2,q_3)\) 中，位置矢量记为
+\[
+    \boldsymbol r=\boldsymbol r(q_1,q_2,q_3).
+\]
+定义尺度因子
+\begin{equation}
+    h_i=\left|\frac{\partial\boldsymbol r}{\partial q_i}\right|,
+    \qquad
+    \hat{\boldsymbol e}_i
+    =\frac{1}{h_i}\frac{\partial\boldsymbol r}{\partial q_i},
+\end{equation}
+其中 \(\hat{\boldsymbol e}_i\) 是相互正交的单位基矢量。线元为
+\begin{equation}
+    \bd s^2
+    =h_1^2\bd q_1^2
+    +h_2^2\bd q_2^2
+    +h_3^2\bd q_3^2.
+\end{equation}
+梯度、散度、旋度和Laplace算子在正交曲线坐标中分别为
+\begin{equation}
+    \nabla f
+    =\sum_{i=1}^{3}\frac{1}{h_i}
+    \frac{\partial f}{\partial q_i}\hat{\boldsymbol e}_i,
+\end{equation}
+\begin{equation}
+    \nabla\cdot\boldsymbol A
+    =\frac{1}{h_1h_2h_3}
+    \sum_{i=1}^{3}
+    \frac{\partial}{\partial q_i}
+    \left(
+    \frac{h_1h_2h_3}{h_i}A_i
+    \right),
+\end{equation}
+\begin{equation}
+    (\nabla\times\boldsymbol A)_i
+    =\frac{1}{h_jh_k}
+    \left[
+    \frac{\partial}{\partial q_j}(h_kA_k)
+    -\frac{\partial}{\partial q_k}(h_jA_j)
+    \right],
+\end{equation}
+其中 \((i,j,k)\) 取循环排列，以及
+\begin{equation}
+    \nabla^2 f
+    =\frac{1}{h_1h_2h_3}
+    \sum_{i=1}^{3}
+    \frac{\partial}{\partial q_i}
+    \left[
+    \frac{h_1h_2h_3}{h_i^2}
+    \frac{\partial f}{\partial q_i}
+    \right].
+\end{equation}
+
+柱坐标 \((\rho,\varphi,z)\) 的尺度因子为
+\[
+    h_\rho=1,\qquad h_\varphi=\rho,\qquad h_z=1.
+\]
+于是
+\begin{equation}
+    \nabla f
+    =\hat{\boldsymbol e}_\rho\partial_\rho f
+    +\frac{\hat{\boldsymbol e}_\varphi}{\rho}\partial_\varphi f
+    +\hat{\boldsymbol e}_z\partial_z f,
+\end{equation}
+\begin{equation}
+    \nabla\cdot\boldsymbol A
+    =\frac{1}{\rho}\partial_\rho(\rho A_\rho)
+    +\frac{1}{\rho}\partial_\varphi A_\varphi
+    +\partial_z A_z,
+\end{equation}
+\begin{equation}
+\begin{aligned}
+    \nabla\times\boldsymbol A
+    ={}&\left(
+    \frac{1}{\rho}\partial_\varphi A_z
+    -\partial_z A_\varphi
+    \right)\hat{\boldsymbol e}_\rho\\
+    &+\left(
+    \partial_z A_\rho
+    -\partial_\rho A_z
+    \right)\hat{\boldsymbol e}_\varphi\\
+    &+\frac{1}{\rho}\left(
+    \partial_\rho(\rho A_\varphi)
+    -\partial_\varphi A_\rho
+    \right)\hat{\boldsymbol e}_z,
+\end{aligned}
+\end{equation}
+\begin{equation}
+    \nabla^2 f
+    =\frac{1}{\rho}\partial_\rho(\rho\partial_\rho f)
+    +\frac{1}{\rho^2}\partial_\varphi^2 f
+    +\partial_z^2 f.
+\end{equation}
+
+球坐标 \((r,\theta,\varphi)\) 的尺度因子为
+\[
+    h_r=1,\qquad h_\theta=r,\qquad h_\varphi=r\sin\theta.
+\]
+于是
+\begin{equation}
+    \nabla f
+    =\hat{\boldsymbol e}_r\partial_r f
+    +\frac{\hat{\boldsymbol e}_\theta}{r}\partial_\theta f
+    +\frac{\hat{\boldsymbol e}_\varphi}{r\sin\theta}\partial_\varphi f,
+\end{equation}
+\begin{equation}
+    \nabla\cdot\boldsymbol A
+    =\frac{1}{r^2}\partial_r(r^2A_r)
+    +\frac{1}{r\sin\theta}
+    \partial_\theta(\sin\theta A_\theta)
+    +\frac{1}{r\sin\theta}\partial_\varphi A_\varphi,
+\end{equation}
+\begin{equation}
+\begin{aligned}
+    \nabla\times\boldsymbol A
+    ={}&\frac{1}{r\sin\theta}
+    \left[
+    \partial_\theta(\sin\theta A_\varphi)
+    -\partial_\varphi A_\theta
+    \right]\hat{\boldsymbol e}_r\\
+    &+\frac{1}{r}
+    \left[
+    \frac{1}{\sin\theta}\partial_\varphi A_r
+    -\partial_r(rA_\varphi)
+    \right]\hat{\boldsymbol e}_\theta\\
+    &+\frac{1}{r}
+    \left[
+    \partial_r(rA_\theta)
+    -\partial_\theta A_r
+    \right]\hat{\boldsymbol e}_\varphi,
+\end{aligned}
+\end{equation}
+\begin{equation}
+    \nabla^2 f
+    =\frac{1}{r^2}\partial_r(r^2\partial_r f)
+    +\frac{1}{r^2\sin\theta}
+    \partial_\theta(\sin\theta\partial_\theta f)
+    +\frac{1}{r^2\sin^2\theta}\partial_\varphi^2 f.
+\end{equation}
 
 \section{曲面与曲线积分}
+\label{app:line_surface_integrals}
+
+\subsection{曲线积分}
+设 \(C\) 是一条曲线，参数化为
+\[
+    \boldsymbol r=\boldsymbol r(t),\qquad t_1\le t\le t_2.
+\]
+标量场沿曲线的第一类曲线积分为
+\begin{equation}
+    \int_C f\,\bd s
+    =\int_{t_1}^{t_2}
+    f(\boldsymbol r(t))
+    \left|\dot{\boldsymbol r}(t)\right|\bd t,
+\end{equation}
+其中
+\[
+    \bd s=\left|\dot{\boldsymbol r}(t)\right|\bd t
+    =\sqrt{\dot x^2+\dot y^2+\dot z^2}\,\bd t
+\]
+是弧长元。
+
+矢量场沿曲线的第二类曲线积分为
+\begin{equation}
+    \int_C\boldsymbol A\cdot\bd\boldsymbol l
+    =\int_{t_1}^{t_2}
+    \boldsymbol A(\boldsymbol r(t))
+    \cdot\dot{\boldsymbol r}(t)\,\bd t,
+\end{equation}
+其中
+\[
+    \bd\boldsymbol l
+    =\dot{\boldsymbol r}(t)\,\bd t
+\]
+是沿曲线方向的线元。若 \(C\) 是闭合曲线，通常记为
+\[
+    \oint_C\boldsymbol A\cdot\bd\boldsymbol l,
+\]
+称为矢量场沿 \(C\) 的环量。曲线定向相反时，第二类曲线积分变号。
+
+在力学中，力 \(\boldsymbol F\) 沿路径 \(C\) 做的功就是
+\[
+    W=\int_C\boldsymbol F\cdot\bd\boldsymbol l.
+\]
+在流体力学中，速度场沿闭合曲线的环量
+\[
+    \Gamma=\oint_C\boldsymbol v\cdot\bd\boldsymbol l
+\]
+描述流体的整体旋转趋势。
+
+\subsection{曲面积分}
+设 \(S\) 是一块曲面，参数化为
+\[
+    \boldsymbol r=\boldsymbol r(u,v),\qquad (u,v)\in D.
+\]
+标量场在曲面上的第一类曲面积分为
+\begin{equation}
+    \int_S f\,\bd S
+    =\iint_D
+    f(\boldsymbol r(u,v))
+    \left|
+    \frac{\partial\boldsymbol r}{\partial u}
+    \times
+    \frac{\partial\boldsymbol r}{\partial v}
+    \right|\bd u\,\bd v.
+\end{equation}
+矢量场通过曲面的通量为
+\begin{equation}
+    \int_S\boldsymbol A\cdot\bd\boldsymbol S
+    =\iint_D
+    \boldsymbol A(\boldsymbol r(u,v))
+    \cdot
+    \left(
+    \frac{\partial\boldsymbol r}{\partial u}
+    \times
+    \frac{\partial\boldsymbol r}{\partial v}
+    \right)
+    \bd u\,\bd v.
+\end{equation}
+其中面积元矢量
+\begin{equation}
+    \bd\boldsymbol S
+    =\left(
+    \frac{\partial\boldsymbol r}{\partial u}
+    \times
+    \frac{\partial\boldsymbol r}{\partial v}
+    \right)
+    \bd u\,\bd v
+    =\hat{\boldsymbol n}\,\bd S
+\end{equation}
+的方向由参数化的右手定则确定。曲面定向相反时，通量变号。
+
+例如，以原点为球心、半径为 \(R\) 的球面，取外法向 \(\hat{\boldsymbol n}=\hat{\boldsymbol r}\)，则面积元为
+\begin{equation}
+    \bd\boldsymbol S
+    =R^2\sin\theta\,\bd\theta\,\bd\varphi\,
+    \hat{\boldsymbol r}.
+\end{equation}
+矢量场 \(\boldsymbol A=\boldsymbol r=R\hat{\boldsymbol r}\) 通过该球面的通量为
+\begin{equation}
+    \oiint_S\boldsymbol r\cdot\bd\boldsymbol S
+    =R\cdot R^2\cdot4\pi
+    =4\pi R^3.
+\end{equation}
+
+\subsection{保守场与路径无关性}
+若矢量场可以写成某个标量场的梯度，
+\begin{equation}
+    \boldsymbol A=\nabla\phi,
+\end{equation}
+则沿任意曲线 \(C\) 从 \(\boldsymbol r_1\) 到 \(\boldsymbol r_2\) 的积分为
+\begin{equation}
+    \int_C\boldsymbol A\cdot\bd\boldsymbol l
+    =\int_C\nabla\phi\cdot\bd\boldsymbol l
+    =\phi(\boldsymbol r_2)-\phi(\boldsymbol r_1),
+\end{equation}
+只依赖于起点和终点，而与路径无关。这样的场称为\textbf{保守场}，\(\phi\) 称为标量势。沿闭合曲线积分一周，则
+\begin{equation}
+    \oint_C\boldsymbol A\cdot\bd\boldsymbol l=0.
+\end{equation}
+在单连通区域内，\(\nabla\times\boldsymbol A=0\) 是矢量场为保守场的充要条件。静电场 \(\boldsymbol E=-\nabla\phi\) 和Newton引力场 \(\boldsymbol g=-\nabla\Phi\) 都是典型的保守场。
 
 \section{Gauss定理与Stokes定理}
+\label{app:gauss_stokes}
+
+\subsection{Gauss散度定理}
+设 \(V\) 是分片光滑的闭合区域，\(\partial V\) 是其边界曲面，取外法向。若矢量场 \(\boldsymbol A\) 在 \(V\) 内连续可微，则
+\begin{equation}
+    \boxed{
+    \int_V\nabla\cdot\boldsymbol A\,\bd V
+    =\oiint_{\partial V}
+    \boldsymbol A\cdot\bd\boldsymbol S.
+    }
+\end{equation}
+这就是\textbf{Gauss散度定理}。它把体积分中的散度转换成边界曲面上的通量。
+
+直观的证明思路是：把 \(V\) 分成许多小体积元。对每个小体积元，其通量近似等于 \(\nabla\cdot\boldsymbol A\) 乘以体积；把所有小体积元的通量相加时，内部相邻面上的通量方向相反、相互抵消，最后只剩下外边界 \(\partial V\) 上的通量。
+
+例如取 \(\boldsymbol A=\boldsymbol r\)，在半径为 \(R\) 的球内，
+\[
+    \int_V\nabla\cdot\boldsymbol r\,\bd V
+    =\int_V3\,\bd V
+    =3\cdot\frac{4\pi R^3}{3}
+    =4\pi R^3,
+\]
+而球面上的通量正是
+\[
+    \oiint_{\partial V}\boldsymbol r\cdot\bd\boldsymbol S
+    =4\pi R^3,
+\]
+两者一致。
+
+Gauss定理在物理中有广泛应用。例如，把质量守恒写成积分形式，再对任意体积使用Gauss定理，就得到连续性方程
+\begin{equation}
+    \frac{\partial\rho}{\partial t}
+    +\nabla\cdot(\rho\boldsymbol v)=0.
+\end{equation}
+静电场的高斯定律
+\begin{equation}
+    \oiint_{\partial V}\boldsymbol E\cdot\bd\boldsymbol S
+    =\frac{Q_{\mathrm{in}}}{\epsilon_0}
+\end{equation}
+也可以在微分形式 \(\nabla\cdot\boldsymbol E=\rho/\epsilon_0\) 和积分形式之间相互转换。
+
+\subsection{Stokes定理}
+设 \(S\) 是一块有向曲面，其边界 \(\partial S\) 是一条闭合曲线。边界曲线的方向与曲面法向 \(\hat{\boldsymbol n}\) 满足右手定则。若 \(\boldsymbol A\) 在 \(S\) 及其邻域内连续可微，则
+\begin{equation}
+    \boxed{
+    \int_S(\nabla\times\boldsymbol A)\cdot\bd\boldsymbol S
+    =\oint_{\partial S}\boldsymbol A\cdot\bd\boldsymbol l.
+    }
+\end{equation}
+这就是\textbf{Stokes定理}。它把曲面上的旋度通量转换成边界曲线上的环量。
+
+直观的证明思路与Gauss定理类似：把曲面分成许多小面元，对每个小面元，其环量近似等于 \((\nabla\times\boldsymbol A)\cdot\hat{\boldsymbol n}\) 乘以面积；把所有小面元的环量相加时，内部相邻边界的方向相反、相互抵消，最后只剩下外边界 \(\partial S\) 上的环量。
+
+例如取 \(\boldsymbol A=(-y,x,0)\)，则
+\[
+    \nabla\times\boldsymbol A=(0,0,2).
+\]
+取 \(S\) 为 \(xy\) 平面内半径为 \(R\) 的圆盘，法向为 \(\hat{\boldsymbol z}\)，则
+\[
+    \int_S(\nabla\times\boldsymbol A)\cdot\bd\boldsymbol S
+    =2\cdot\pi R^2
+    =2\pi R^2.
+\]
+另一方面，沿圆盘边界逆时针积分，
+\[
+    \oint_{\partial S}\boldsymbol A\cdot\bd\boldsymbol l
+    =\int_0^{2\pi}
+    (-R\sin t,R\cos t,0)
+    \cdot(-R\sin t,R\cos t,0)\,\bd t
+    =2\pi R^2,
+\]
+与Stokes定理一致。
+
+在电动力学中，静电场满足 \(\nabla\times\boldsymbol E=0\)，因此在一个单连通区域内可以引入电势 \(\phi\)，使得
+\begin{equation}
+    \boldsymbol E=-\nabla\phi.
+\end{equation}
+Ampère环路定理
+\begin{equation}
+    \oint_{\partial S}\boldsymbol B\cdot\bd\boldsymbol l
+    =\mu_0 I_{\mathrm{in}}
+\end{equation}
+则是Stokes定理在磁场中的直接应用。
+
+\subsection{Green公式与Green恒等式}
+在平面区域 \(D\) 上，若 \(P,Q\) 连续可微，则Green公式为
+\begin{equation}
+    \oint_{\partial D}(P\,\bd x+Q\,\bd y)
+    =\iint_D
+    \left(
+    \frac{\partial Q}{\partial x}
+    -\frac{\partial P}{\partial y}
+    \right)\bd x\,\bd y.
+\end{equation}
+它是Stokes定理在平面上的特殊形式。
+
+把Gauss定理应用到矢量场 \(\boldsymbol A=\phi\nabla\psi\)，可得第一Green恒等式
+\begin{equation}
+    \int_V
+    \left(
+    \phi\nabla^2\psi
+    +\nabla\phi\cdot\nabla\psi
+    \right)\bd V
+    =\oiint_{\partial V}
+    \phi\nabla\psi\cdot\bd\boldsymbol S.
+\end{equation}
+交换 \(\phi\) 与 \(\psi\) 并相减，可得第二Green恒等式
+\begin{equation}
+    \int_V
+    \left(
+    \phi\nabla^2\psi
+    -\psi\nabla^2\phi
+    \right)\bd V
+    =\oiint_{\partial V}
+    \left(
+    \phi\nabla\psi
+    -\psi\nabla\phi
+    \right)\cdot\bd\boldsymbol S.
+\end{equation}
+这两个恒等式在求解Laplace方程和Poisson方程、构造Green函数以及处理边值问题时非常重要。
+
+\subsection{Helmholtz分解定理}
+在适当边界条件下，一个矢量场可以分解为无旋部分和无散部分。具体地说，若 \(\boldsymbol A\) 在无穷远处衰减得足够快，则存在标量场 \(\phi\) 和矢量场 \(\boldsymbol B\)，使得
+\begin{equation}
+    \boxed{
+    \boldsymbol A=-\nabla\phi+\nabla\times\boldsymbol B.
+    }
+\end{equation}
+其中 \(-\nabla\phi\) 是无旋部分，\(\nabla\times\boldsymbol B\) 是无散部分。这就是\textbf{Helmholtz分解定理}。
+
+分解中的势并不唯一。标量势可以加上一个常数，
+\[
+    \phi\to\phi+C,
+\]
+而矢量势可以作规范变换
+\[
+    \boldsymbol B\to\boldsymbol B+\nabla\chi,
+\]
+其中 \(\chi\) 是任意标量函数，因为 \(\nabla\times\nabla\chi=0\)。这种规范自由度在电动力学中表现为电势和磁矢势的规范选择。
+
+在无穷远处衰减足够快的情形下，势可以通过积分构造出来：
+\begin{equation}
+    \phi(\boldsymbol r)
+    =\frac{1}{4\pi}
+    \int
+    \frac{\nabla'\cdot\boldsymbol A(\boldsymbol r')}
+    {|\boldsymbol r-\boldsymbol r'|}
+    \,\bd V',
+\end{equation}
+\begin{equation}
+    \boldsymbol B(\boldsymbol r)
+    =\frac{1}{4\pi}
+    \int
+    \frac{\nabla'\times\boldsymbol A(\boldsymbol r')}
+    {|\boldsymbol r-\boldsymbol r'|}
+    \,\bd V'.
+\end{equation}
+这里 \(\nabla'\) 表示对源点 \(\boldsymbol r'\) 求导。Helmholtz分解说明，在静电学和静磁学中分别引入标势和矢势并不是偶然的，而是矢量场结构的一般结果。
+
+\subsection{含奇点的情形与\texorpdfstring{\(\delta\)}{delta}函数}
+前面的积分定理通常假设矢量场在区域内连续可微。但在物理中经常遇到点电荷、点质量等奇点，这时需要把Gauss定理推广到含奇点的情形。
+
+考虑
+\begin{equation}
+    \boldsymbol A=\frac{\hat{\boldsymbol r}}{r^2}
+    =\frac{\boldsymbol r}{r^3}.
+\end{equation}
+在 \(r\neq0\) 处，
+\begin{equation}
+    \nabla\cdot\boldsymbol A=0.
+\end{equation}
+但是，对任意包围原点的闭合曲面 \(S\)，通量为
+\begin{equation}
+    \oiint_S\boldsymbol A\cdot\bd\boldsymbol S
+    =\oiint_S\frac{\hat{\boldsymbol r}}{r^2}
+    \cdot\hat{\boldsymbol r}\,\bd S
+    =4\pi.
+\end{equation}
+这与“散度处处为零”似乎矛盾。原因在于原点处存在奇点。用分布意义下的导数，可以写成
+\begin{equation}
+    \nabla\cdot\frac{\hat{\boldsymbol r}}{r^2}
+    =4\pi\delta^3(\boldsymbol r),
+\end{equation}
+其中 \(\delta^3(\boldsymbol r)\) 是三维Dirac \(\delta\)函数，满足
+\begin{equation}
+    \int_{\mathbb R^3}
+    f(\boldsymbol r)\delta^3(\boldsymbol r-\boldsymbol r_0)
+    \,\bd V
+    =f(\boldsymbol r_0).
+\end{equation}
+类似地，
+\begin{equation}
+    \nabla^2\frac{1}{r}
+    =-4\pi\delta^3(\boldsymbol r).
+\end{equation}
+这些分布恒等式在点电荷的电场、点质量的引力场以及Green函数中会反复出现。它们可以看成Gauss定理在含奇点情形下的自然补充：奇点贡献了一个集中的“源”，其强度由包围奇点的通量给出。
 
 \chapter{偏微分方程与特殊函数}
 \label{app:pde}
 
+经典场论中的大多数方程都是偏微分方程。流体力学中有连续性方程、Euler 方程和粘性流体方程；电磁学中有 Maxwell 方程组和波动方程。在球对称或柱对称问题中，又会反复遇到 Legendre 方程和 Bessel 方程。本章把常用的二阶线性偏微分方程、分离变量法以及由此产生的特殊函数集中整理一遍，重点放在方程的标准形式、解的构造和常用性质上。
+
+\section{二阶线性偏微分方程的分类与定解条件}
+\label{app:pde_classification}
+
+\subsection{二阶线性方程的一般形式}
+先考虑两个自变量 \(x,y\) 的二阶线性偏微分方程
+\begin{equation}
+    Au_{xx}+2Bu_{xy}+Cu_{yy}
+    +Du_x+Eu_y+Fu=G,
+\end{equation}
+其中 \(A,B,C,D,E,F,G\) 一般是 \(x,y\) 的函数。最高阶导数项
+\begin{equation}
+    Au_{xx}+2Bu_{xy}+Cu_{yy}
+\end{equation}
+称为方程的主部，它决定了方程的类型和许多定性性质。
+
+在一点 \((x,y)\) 处，定义判别式
+\begin{equation}
+    \Delta=B^2-AC.
+\end{equation}
+根据 \(\Delta\) 的符号，可以把二阶线性方程分为三类：
+\begin{itemize}
+    \item \(\Delta<0\)：\textbf{椭圆型}，例如Laplace方程和Poisson方程；
+    \item \(\Delta=0\)：\textbf{抛物型}，例如热传导方程和扩散方程；
+    \item \(\Delta>0\)：\textbf{双曲型}，例如波动方程。
+\end{itemize}
+通过适当的坐标变换，可以把方程在主部上化为标准形式。椭圆型方程的标准形式为
+\begin{equation}
+    u_{\xi\xi}+u_{\eta\eta}+\cdots=0,
+\end{equation}
+抛物型方程的标准形式为
+\begin{equation}
+    u_{\xi\xi}+\cdots=0,
+\end{equation}
+双曲型方程的标准形式为
+\begin{equation}
+    u_{\xi\xi}-u_{\eta\eta}+\cdots=0
+    \qquad\text{或}\qquad
+    u_{\xi\eta}+\cdots=0.
+\end{equation}
+这里省略号表示低阶导数项和零阶项。
+
+对于更多自变量的情形，可以考察主部系数矩阵 \(A^{ij}\) 的本征值：若所有本征值同号，则方程在该点为椭圆型；若有一个本征值为零，则为抛物型；若本征值有正有负，则为双曲型。
+
+\subsection{常见的偏微分方程}
+下表列出经典场论中最常见的几类方程及其类型。
+\begin{center}
+\begin{tabular}{lll}
+\hline
+方程 & 类型 & 典型形式 \\
+\hline
+Laplace方程 & 椭圆型 & \(\nabla^2u=0\) \\
+Poisson方程 & 椭圆型 & \(\nabla^2u=-4\pi\rho\) \\
+热传导方程 & 抛物型 & \(u_t=\alpha\nabla^2u\) \\
+波动方程 & 双曲型 & \(u_{tt}=c^2\nabla^2u\) \\
+Helmholtz方程 & 椭圆型 & \(\nabla^2u+k^2u=0\) \\
+Klein--Gordon方程 & 双曲型 & \(\Box u+\mu^2u=0\) \\
+\hline
+\end{tabular}
+\end{center}
+其中
+\begin{equation}
+    \Box=\frac{1}{c^2}\partial_t^2-\nabla^2
+\end{equation}
+是d'Alembert算子。不同方程对应不同的物理过程：Laplace方程描述无源区域的平衡态，Poisson方程描述有源区域的平衡态，热传导方程描述不可逆的扩散过程，波动方程描述以有限速度传播的扰动，Helmholtz方程则是波动方程在单一频率下的形式。
+
+\subsection{定解条件与叠加原理}
+仅有偏微分方程还不足以确定物理问题的解，还需要给出定解条件。对于椭圆型方程，通常给出边界条件：
+\begin{equation}
+    u|_{\partial\Omega}=f
+    \qquad\text{(Dirichlet条件)},
+\end{equation}
+\begin{equation}
+    \partial_n u|_{\partial\Omega}=g
+    \qquad\text{(Neumann条件)},
+\end{equation}
+\begin{equation}
+    (\alpha u+\beta\partial_n u)|_{\partial\Omega}=h
+    \qquad\text{(Robin条件)}.
+\end{equation}
+对于抛物型和双曲型方程，还需要给出初始条件，例如
+\begin{equation}
+    u(\boldsymbol x,0)=u_0(\boldsymbol x),
+    \qquad
+    \partial_t u(\boldsymbol x,0)=v_0(\boldsymbol x).
+\end{equation}
+一个定解问题称为适定的，通常要求解存在、唯一，并且连续依赖于定解条件。线性方程满足叠加原理：若 \(u_1,u_2\) 是同一线性方程的解，则它们的任意线性组合也是解；若方程有非齐次项或非齐次边界条件，则可以把解分解为齐次部分和特解部分。
+
+\subsection{一阶方程与特征线法}
+一阶线性偏微分方程的一般形式为
+\begin{equation}
+    a(x,y)u_x+b(x,y)u_y=c(x,y,u).
+\end{equation}
+它的特征方程是
+\begin{equation}
+    \frac{\bd x}{\bd s}=a(x,y),
+    \qquad
+    \frac{\bd y}{\bd s}=b(x,y),
+    \qquad
+    \frac{\bd u}{\bd s}=c(x,y,u).
+\end{equation}
+沿着特征曲线，偏微分方程化为一组常微分方程。最简单的例子是
+\begin{equation}
+    u_x+u_y=0,
+\end{equation}
+其特征线为 \(y-x=\text{常数}\)，因此通解为
+\begin{equation}
+    u(x,y)=f(x-y),
+\end{equation}
+其中 \(f\) 是任意可微函数。
+
+\section{分离变量法、Fourier方法与Sturm--Liouville理论}
+\label{app:separation_fourier}
+
+\subsection{直角坐标中的分离变量}
+分离变量法是求解线性偏微分方程最基本的方法。以二维Laplace方程为例，
+\begin{equation}
+    u_{xx}+u_{yy}=0.
+\end{equation}
+设
+\begin{equation}
+    u(x,y)=X(x)Y(y),
+\end{equation}
+代入方程并除以 \(XY\)，得到
+\begin{equation}
+    \frac{X''}{X}=-\frac{Y''}{Y}=\lambda.
+\end{equation}
+于是得到两个常微分方程
+\begin{equation}
+    X''-\lambda X=0,
+    \qquad
+    Y''+\lambda Y=0.
+\end{equation}
+边界条件决定了 \(\lambda\) 的允许值，这些允许值称为本征值，对应的解称为本征函数。
+
+类似地，对波动方程
+\begin{equation}
+    u_{tt}=c^2u_{xx},
+\end{equation}
+设 \(u=X(x)T(t)\)，可得
+\begin{equation}
+    \frac{T''}{c^2T}=\frac{X''}{X}=-\lambda.
+\end{equation}
+对热传导方程
+\begin{equation}
+    u_t=\alpha u_{xx},
+\end{equation}
+设 \(u=X(x)T(t)\)，则
+\begin{equation}
+    \frac{T'}{\alpha T}=\frac{X''}{X}=-\lambda.
+\end{equation}
+在三种情形中，空间部分都化为同一个本征值问题，区别只在于时间部分的方程：波动方程给出振荡解，热传导方程给出指数衰减解。
+
+\subsection{Fourier级数}
+在有限区间上，本征函数通常构成一组正交完备基，最典型的就是Fourier级数。设 \(f(x)\) 定义在 \([-L,L]\) 上，则
+\begin{equation}
+    f(x)=\frac{a_0}{2}
+    +\sum_{n=1}^{\infty}
+    \left(
+    a_n\cos\frac{n\pi x}{L}
+    +b_n\sin\frac{n\pi x}{L}
+    \right),
+\end{equation}
+其中
+\begin{equation}
+    a_n=\frac{1}{L}\int_{-L}^{L}
+    f(x)\cos\frac{n\pi x}{L}\,\bd x,
+\end{equation}
+\begin{equation}
+    b_n=\frac{1}{L}\int_{-L}^{L}
+    f(x)\sin\frac{n\pi x}{L}\,\bd x.
+\end{equation}
+复指数形式为
+\begin{equation}
+    f(x)=\sum_{n=-\infty}^{\infty}
+    c_n e^{in\pi x/L},
+    \qquad
+    c_n=\frac{1}{2L}
+    \int_{-L}^{L}
+    f(x)e^{-in\pi x/L}\,\bd x.
+\end{equation}
+不同本征函数之间满足正交关系，例如
+\begin{equation}
+    \int_{-L}^{L}
+    \cos\frac{n\pi x}{L}
+    \cos\frac{m\pi x}{L}\,\bd x
+    =L\delta_{nm},
+\end{equation}
+\begin{equation}
+    \int_{-L}^{L}
+    \sin\frac{n\pi x}{L}
+    \sin\frac{m\pi x}{L}\,\bd x
+    =L\delta_{nm}.
+\end{equation}
+正交性使得Fourier系数可以通过积分直接投影得到。
+
+\subsection{Fourier变换}
+当区间趋于无限时，Fourier级数过渡为Fourier变换。三维Fourier变换定义为
+\begin{equation}
+    \hat f(\boldsymbol k)
+    =\int f(\boldsymbol r)
+    e^{-i\boldsymbol k\cdot\boldsymbol r}
+    \,\bd^3r,
+\end{equation}
+其逆变换为
+\begin{equation}
+    f(\boldsymbol r)
+    =\frac{1}{(2\pi)^3}
+    \int \hat f(\boldsymbol k)
+    e^{i\boldsymbol k\cdot\boldsymbol r}
+    \,\bd^3k.
+\end{equation}
+Fourier变换把微分运算变成乘法运算：
+\begin{equation}
+    \widehat{\nabla f}(\boldsymbol k)
+    =i\boldsymbol k\,\hat f(\boldsymbol k),
+    \qquad
+    \widehat{\nabla^2 f}(\boldsymbol k)
+    =-k^2\hat f(\boldsymbol k).
+\end{equation}
+卷积定义为
+\begin{equation}
+    (f*g)(\boldsymbol r)
+    =\int f(\boldsymbol r-\boldsymbol r')g(\boldsymbol r')
+    \,\bd^3r',
+\end{equation}
+满足卷积定理
+\begin{equation}
+    \widehat{f*g}(\boldsymbol k)
+    =\hat f(\boldsymbol k)\hat g(\boldsymbol k).
+\end{equation}
+Parseval定理为
+\begin{equation}
+    \int |f(\boldsymbol r)|^2\,\bd^3r
+    =\frac{1}{(2\pi)^3}
+    \int |\hat f(\boldsymbol k)|^2\,\bd^3k.
+\end{equation}
+利用Fourier变换，可以把热传导方程
+\[
+    u_t=\alpha\nabla^2u
+\]
+化为
+\[
+    \hat u(\boldsymbol k,t)
+    =\hat u_0(\boldsymbol k)
+    e^{-\alpha k^2t},
+\]
+从而直接看出高频模衰减得更快。
+
+\subsection{Sturm--Liouville理论}
+许多分离变量问题都可以写成统一的Sturm--Liouville形式：
+\begin{equation}
+    \frac{\bd}{\bd x}
+    \left(
+    p(x)\frac{\bd y}{\bd x}
+    \right)
+    +\left[
+    q(x)+\lambda w(x)
+    \right]y=0,
+    \qquad a<x<b,
+\end{equation}
+其中 \(p(x)>0\)，\(w(x)>0\) 称为权重函数。配合适当的边界条件，Sturm--Liouville问题具有以下性质：
+\begin{itemize}
+    \item 本征值 \(\lambda\) 是实数；
+    \item 对应不同本征值的本征函数在权重 \(w(x)\) 下正交：
+    \begin{equation}
+        \int_a^b y_m(x)y_n(x)w(x)\,\bd x=0,
+        \qquad m\ne n;
+    \end{equation}
+    \item 本征函数构成完备基，任意满足适当条件的函数可以展开为
+    \begin{equation}
+        f(x)=\sum_n c_n y_n(x),
+        \qquad
+        c_n=\frac{\int_a^b f(x)y_n(x)w(x)\,\bd x}
+        {\int_a^b y_n^2(x)w(x)\,\bd x}.
+    \end{equation}
+\end{itemize}
+Legendre方程和Bessel方程都可以纳入这一框架。下表列出它们对应的Sturm--Liouville参数。
+\begin{center}
+\begin{tabular}{lllll}
+\hline
+方程 & \(p(x)\) & \(q(x)\) & \(w(x)\) & 区间 \\
+\hline
+Legendre & \(1-x^2\) & \(0\) & \(1\) & \([-1,1]\) \\
+Bessel & \(x\) & \(-\nu^2/x\) & \(x\) & \([0,a]\) \\
+\hline
+\end{tabular}
+\end{center}
+这正是后面球谐函数和Bessel函数具有正交性的根本原因。
+
 \section{Laplace方程与球谐函数}
+\label{app:laplace_spherical}
+
+\subsection{Laplace方程与Poisson方程}
+Laplace方程为
+\begin{equation}
+    \nabla^2u=0,
+\end{equation}
+其解称为调和函数。Poisson方程为
+\begin{equation}
+    \nabla^2u=-4\pi\rho,
+\end{equation}
+其中常数因子取决于单位制；在电动力学中，\(\rho\) 可以代表电荷密度，在引力理论中则可以代表质量密度。
+
+在球坐标 \((r,\theta,\varphi)\) 中，Laplace方程为
+\begin{equation}
+    \frac{1}{r^2}\partial_r(r^2\partial_r u)
+    +\frac{1}{r^2\sin\theta}
+    \partial_\theta(\sin\theta\partial_\theta u)
+    +\frac{1}{r^2\sin^2\theta}\partial_\varphi^2u=0.
+\end{equation}
+这个方程是球对称问题、多极展开和球谐函数的出发点。
+
+\subsection{球坐标中的分离变量}
+设
+\begin{equation}
+    u(r,\theta,\varphi)=R(r)Y(\theta,\varphi),
+\end{equation}
+代入Laplace方程并乘以 \(r^2/(RY)\)，得到
+\begin{equation}
+    \frac{1}{R}\frac{\bd}{\bd r}(r^2R')
+    =-\frac{1}{Y}
+    \left[
+    \frac{1}{\sin\theta}
+    \partial_\theta(\sin\theta\partial_\theta Y)
+    +\frac{1}{\sin^2\theta}\partial_\varphi^2Y
+    \right].
+\end{equation}
+左右两边分别只依赖于 \(r\) 和 \((\theta,\varphi)\)，因此都等于同一个常数。记这个常数为 \(l(l+1)\)，则径向方程为
+\begin{equation}
+    \frac{\bd}{\bd r}(r^2R')
+    -l(l+1)R=0,
+\end{equation}
+其解为
+\begin{equation}
+    R_l(r)=A_l r^l+B_l r^{-(l+1)}.
+\end{equation}
+在球内要求解在 \(r=0\) 处有限，因此只保留 \(r^l\) 项；在球外要求解在无穷远处衰减，因此只保留 \(r^{-(l+1)}\) 项。
+
+角向方程为
+\begin{equation}
+    \frac{1}{\sin\theta}
+    \partial_\theta(\sin\theta\partial_\theta Y)
+    +\frac{1}{\sin^2\theta}\partial_\varphi^2Y
+    +l(l+1)Y=0.
+\end{equation}
+再设
+\begin{equation}
+    Y(\theta,\varphi)=P(\cos\theta)e^{im\varphi},
+\end{equation}
+可得
+\begin{equation}
+    (1-x^2)P''-2xP'
+    +\left[
+    l(l+1)-\frac{m^2}{1-x^2}
+    \right]P=0,
+\end{equation}
+其中 \(x=\cos\theta\)。这就是连带Legendre方程；当 \(m=0\) 时，它退化为Legendre方程。
+
+\subsection{Legendre多项式}
+当 \(m=0\) 时，方程
+\begin{equation}
+    (1-x^2)P_l''-2xP_l'+l(l+1)P_l=0
+\end{equation}
+在区间 \([-1,1]\) 上有界的解是Legendre多项式 \(P_l(x)\)。它可以用Rodrigues公式表示为
+\begin{equation}
+    P_l(x)=\frac{1}{2^l l!}
+    \frac{\bd^l}{\bd x^l}(x^2-1)^l.
+\end{equation}
+前几个Legendre多项式为
+\begin{equation}
+    P_0(x)=1,\qquad
+    P_1(x)=x,\qquad
+    P_2(x)=\frac12(3x^2-1),
+\end{equation}
+\begin{equation}
+    P_3(x)=\frac12(5x^3-3x).
+\end{equation}
+Legendre多项式满足递推关系
+\begin{equation}
+    (l+1)P_{l+1}(x)
+    =(2l+1)xP_l(x)-lP_{l-1}(x),
+\end{equation}
+以及生成函数关系
+\begin{equation}
+    \frac{1}{\sqrt{1-2xt+t^2}}
+    =\sum_{l=0}^{\infty}P_l(x)t^l,
+    \qquad |t|<1.
+\end{equation}
+它们在 \([-1,1]\) 上正交：
+\begin{equation}
+    \int_{-1}^{1}P_l(x)P_{l'}(x)\,\bd x
+    =\frac{2}{2l+1}\delta_{ll'}.
+\end{equation}
+因此任意在 \([-1,1]\) 上足够光滑的函数可以展开为Legendre级数。
+
+\subsection{连带Legendre函数}
+对于 \(m\ge0\)，连带Legendre函数定义为
+\begin{equation}
+    P_l^m(x)
+    =(-1)^m(1-x^2)^{m/2}
+    \frac{\bd^m}{\bd x^m}P_l(x).
+\end{equation}
+这里的符号约定是Condon--Shortley约定。它满足连带Legendre方程
+\begin{equation}
+    (1-x^2)\frac{\bd^2P_l^m}{\bd x^2}
+    -2x\frac{\bd P_l^m}{\bd x}
+    +\left[
+    l(l+1)-\frac{m^2}{1-x^2}
+    \right]P_l^m=0.
+\end{equation}
+当 \(m=0\) 时，\(P_l^0=P_l\)。
+
+连带Legendre函数在 \([-1,1]\) 上满足正交关系
+\begin{equation}
+    \int_{-1}^{1}
+    P_l^m(x)P_{l'}^m(x)\,\bd x
+    =\frac{2}{2l+1}
+    \frac{(l+m)!}{(l-m)!}
+    \delta_{ll'}.
+\end{equation}
+对于固定的 \(m\)，它们构成一组正交函数；而不同 \(m\) 的函数则通过球谐函数组合在一起。
+
+\subsection{球谐函数}
+球谐函数定义为
+\begin{equation}
+    Y_{lm}(\theta,\varphi)
+    =\sqrt{
+    \frac{2l+1}{4\pi}
+    \frac{(l-m)!}{(l+m)!}
+    }
+    P_l^m(\cos\theta)e^{im\varphi},
+    \qquad m\ge0.
+\end{equation}
+对于负的 \(m\)，采用约定
+\begin{equation}
+    Y_{l,-m}(\theta,\varphi)
+    =(-1)^mY_{lm}^*(\theta,\varphi).
+\end{equation}
+球谐函数满足正交归一关系
+\begin{equation}
+    \int_{S^2}
+    Y_{lm}(\theta,\varphi)
+    Y_{l'm'}^*(\theta,\varphi)
+    \,\bd\Omega
+    =\delta_{ll'}\delta_{mm'},
+\end{equation}
+其中 \(\bd\Omega=\sin\theta\,\bd\theta\,\bd\varphi\)。它们构成球面上平方可积函数的一组完备基，因此任意函数 \(f(\theta,\varphi)\) 可以展开为
+\begin{equation}
+    f(\theta,\varphi)
+    =\sum_{l=0}^{\infty}
+    \sum_{m=-l}^{l}
+    f_{lm}Y_{lm}(\theta,\varphi),
+\end{equation}
+其中系数为
+\begin{equation}
+    f_{lm}
+    =\int_{S^2}
+    f(\theta,\varphi)
+    Y_{lm}^*(\theta,\varphi)
+    \,\bd\Omega.
+\end{equation}
+球谐函数还满足加法定理
+\begin{equation}
+    P_l(\cos\gamma)
+    =\frac{4\pi}{2l+1}
+    \sum_{m=-l}^{l}
+    Y_{lm}(\hat{\boldsymbol r})
+    Y_{lm}^*(\hat{\boldsymbol r}'),
+\end{equation}
+其中 \(\gamma\) 是方向 \(\hat{\boldsymbol r}\) 与 \(\hat{\boldsymbol r}'\) 之间的夹角。
+
+\subsection{多极展开}
+利用Legendre多项式的生成函数或加法定理，可以把库仑型核展开为
+\begin{equation}
+    \frac{1}{|\boldsymbol r-\boldsymbol r'|}
+    =\sum_{l=0}^{\infty}
+    \frac{r_<^l}{r_>^{l+1}}
+    P_l(\cos\gamma),
+\end{equation}
+其中 \(r_<=\min(r,r')\)，\(r_>=\max(r,r')\)，\(\gamma\) 是 \(\boldsymbol r\) 与 \(\boldsymbol r'\) 的夹角。利用球谐加法定理，也可以写成
+\begin{equation}
+    \frac{1}{|\boldsymbol r-\boldsymbol r'|}
+    =4\pi\sum_{l=0}^{\infty}
+    \frac{1}{2l+1}
+    \frac{r_<^l}{r_>^{l+1}}
+    \sum_{m=-l}^{l}
+    Y_{lm}(\hat{\boldsymbol r})
+    Y_{lm}^*(\hat{\boldsymbol r}').
+\end{equation}
+这正是电动力学中多极展开的数学基础。对于球对称源，只有 \(l=0\) 项存活，给出通常的 \(1/r\) 势；对于偶极、四极等更高阶分布，则依次出现 \(l=1,2,\dots\) 的项。
+
+\section{Bessel函数与柱坐标分离变量}
+\label{app:bessel}
+
+\subsection{柱坐标中的Helmholtz方程}
+在柱坐标 \((\rho,\varphi,z)\) 中，Helmholtz方程
+\begin{equation}
+    \nabla^2u+k^2u=0
+\end{equation}
+可以写为
+\begin{equation}
+    \frac{1}{\rho}\partial_\rho(\rho\partial_\rho u)
+    +\frac{1}{\rho^2}\partial_\varphi^2u
+    +\partial_z^2u
+    +k^2u=0.
+\end{equation}
+设
+\begin{equation}
+    u(\rho,\varphi,z)=R(\rho)\Phi(\varphi)Z(z),
+\end{equation}
+代入并分离变量，得到
+\begin{equation}
+    \frac{\Phi''}{\Phi}=-m^2,
+    \qquad
+    \frac{Z''}{Z}=k_z^2,
+\end{equation}
+以及
+\begin{equation}
+    \rho^2R''+\rho R'
+    +(\rho^2k_\rho^2-m^2)R=0,
+\end{equation}
+其中
+\begin{equation}
+    k_\rho^2=k^2-k_z^2.
+\end{equation}
+令 \(x=k_\rho\rho\)，径向方程化为标准Bessel方程
+\begin{equation}
+    x^2R''+xR'+(x^2-m^2)R=0.
+\end{equation}
+更一般地，若分离常数不限于整数 \(m\)，则得到阶数为 \(\nu\) 的Bessel方程
+\begin{equation}
+    x^2y''+xy'+(x^2-\nu^2)y=0.
+\end{equation}
+
+\subsection{Bessel方程与Bessel函数}
+Bessel方程
+\begin{equation}
+    x^2y''+xy'+(x^2-\nu^2)y=0
+\end{equation}
+有两个线性无关的解。第一类Bessel函数记为 \(J_\nu(x)\)，第二类Bessel函数记为 \(Y_\nu(x)\)，也称为Neumann函数。通解可以写为
+\begin{equation}
+    y(x)=C_1J_\nu(x)+C_2Y_\nu(x).
+\end{equation}
+当 \(\nu\) 不是整数时，\(J_\nu\) 与 \(J_{-\nu}\) 线性无关，因此也可以写成
+\begin{equation}
+    y(x)=C_1J_\nu(x)+C_2J_{-\nu}(x).
+\end{equation}
+当 \(\nu=n\) 为整数时，\(J_{-n}=(-1)^nJ_n\)，此时需要引入第二类解 \(Y_n\)。
+
+第二类Bessel函数可以通过
+\begin{equation}
+    Y_\nu(x)
+    =\frac{J_\nu(x)\cos\nu\pi-J_{-\nu}(x)}
+    {\sin\nu\pi}
+\end{equation}
+定义，并对整数阶取极限。由 \(J_\nu\) 和 \(Y_\nu\) 可以构造Hankel函数
+\begin{equation}
+    H_\nu^{(1)}(x)=J_\nu(x)+iY_\nu(x),
+    \qquad
+    H_\nu^{(2)}(x)=J_\nu(x)-iY_\nu(x).
+\end{equation}
+Hankel函数在讨论向外传播和向内传播的柱面波时特别方便。
+
+Bessel函数满足递推关系
+\begin{equation}
+    J_{\nu-1}(x)+J_{\nu+1}(x)
+    =\frac{2\nu}{x}J_\nu(x),
+\end{equation}
+\begin{equation}
+    J_{\nu-1}(x)-J_{\nu+1}(x)
+    =2J_\nu'(x),
+\end{equation}
+以及导数关系
+\begin{equation}
+    \frac{\bd}{\bd x}
+    \left[x^\nu J_\nu(x)\right]
+    =x^\nu J_{\nu-1}(x),
+\end{equation}
+\begin{equation}
+    \frac{\bd}{\bd x}
+    \left[x^{-\nu}J_\nu(x)\right]
+    =-x^{-\nu}J_{\nu+1}(x).
+\end{equation}
+当 \(x\gg1\) 时，有渐近行为
+\begin{equation}
+    J_\nu(x)
+    \sim\sqrt{\frac{2}{\pi x}}
+    \cos\left(
+    x-\frac{\nu\pi}{2}-\frac{\pi}{4}
+    \right),
+\end{equation}
+\begin{equation}
+    Y_\nu(x)
+    \sim\sqrt{\frac{2}{\pi x}}
+    \sin\left(
+    x-\frac{\nu\pi}{2}-\frac{\pi}{4}
+    \right).
+\end{equation}
+因此Bessel函数在远处表现为振幅按 \(1/\sqrt{x}\) 衰减的振荡。
+
+\subsection{正交性与Fourier--Bessel级数}
+设 \(j_{\nu n}\) 是 \(J_\nu(x)\) 的第 \(n\) 个正零点，即
+\begin{equation}
+    J_\nu(j_{\nu n})=0,
+    \qquad n=1,2,\dots
+\end{equation}
+则在区间 \([0,a]\) 上，函数族
+\[
+    J_\nu\!\left(\frac{j_{\nu n}\rho}{a}\right)
+\]
+构成一组正交完备基，满足
+\begin{equation}
+    \int_0^a
+    \rho J_\nu\!\left(\frac{j_{\nu n}\rho}{a}\right)
+    J_\nu\!\left(\frac{j_{\nu m}\rho}{a}\right)
+    \,\bd\rho
+    =\frac{a^2}{2}
+    J_{\nu+1}^2(j_{\nu n})
+    \delta_{nm}.
+\end{equation}
+因此任意在 \([0,a]\) 上足够光滑的函数可以展开为Fourier--Bessel级数
+\begin{equation}
+    f(\rho)
+    =\sum_{n=1}^{\infty}
+    A_n J_\nu\!\left(\frac{j_{\nu n}\rho}{a}\right),
+\end{equation}
+其中系数为
+\begin{equation}
+    A_n
+    =\frac{2}{a^2J_{\nu+1}^2(j_{\nu n})}
+    \int_0^a
+    \rho f(\rho)
+    J_\nu\!\left(\frac{j_{\nu n}\rho}{a}\right)
+    \,\bd\rho.
+\end{equation}
+这正是圆形膜振动、圆柱波导和圆柱热传导问题中分离变量解的标准形式。
+
+\subsection{修正Bessel函数}
+在柱坐标中，如果分离常数使径向方程变为
+\begin{equation}
+    x^2y''+xy'-(x^2+\nu^2)y=0,
+\end{equation}
+则得到修正Bessel方程。它的两个线性无关解是第一类修正Bessel函数 \(I_\nu(x)\) 和第二类修正Bessel函数 \(K_\nu(x)\)。它们与通常的Bessel函数通过
+\begin{equation}
+    I_\nu(x)=i^{-\nu}J_\nu(ix)
+\end{equation}
+相联系。与 \(J_\nu,Y_\nu\) 的振荡行为不同，\(I_\nu\) 和 \(K_\nu\) 分别表现为指数增长和指数衰减，因此常用于描述圆柱区域内的衰减场或倏逝波。
+
+\subsection{应用}
+Bessel函数最典型的应用包括：
+\begin{itemize}
+    \item 圆形膜的振动：径向解为 \(J_m(k\rho)\)，边界条件决定允许的波数；
+    \item 圆柱波导中的电磁波：横向场由Bessel函数描述，边界条件给出截止频率；
+    \item 圆柱体内的热传导：径向温度分布展开为Fourier--Bessel级数；
+    \item 圆孔衍射：衍射振幅中出现Bessel函数。
+\end{itemize}
+在所有这些情形中，Bessel函数扮演的角色与直角坐标中的正弦、余弦函数完全类似，只是其正交性和零点由圆柱边界条件决定。
 
 \section{d'Alembert方程与球Bessel函数}
+\label{app:dalembert_spherical_bessel}
+
+\subsection{一维波动方程与d'Alembert解}
+一维波动方程为
+\begin{equation}
+    u_{tt}=c^2u_{xx}.
+\end{equation}
+引入特征坐标
+\begin{equation}
+    \xi=x-ct,
+    \qquad
+    \eta=x+ct,
+\end{equation}
+方程化为
+\begin{equation}
+    u_{\xi\eta}=0,
+\end{equation}
+因此通解为
+\begin{equation}
+    u(x,t)=f(x-ct)+g(x+ct),
+\end{equation}
+其中 \(f\) 和 \(g\) 是任意足够光滑的函数。\(f(x-ct)\) 表示向右传播的波，\(g(x+ct)\) 表示向左传播的波。
+
+若给定初始条件
+\begin{equation}
+    u(x,0)=u_0(x),
+    \qquad
+    u_t(x,0)=v_0(x),
+\end{equation}
+则解由d'Alembert公式给出：
+\begin{equation}
+    u(x,t)
+    =\frac12\left[
+    u_0(x-ct)+u_0(x+ct)
+    \right]
+    +\frac{1}{2c}
+    \int_{x-ct}^{x+ct}
+    v_0(s)\,\bd s.
+\end{equation}
+这个公式说明，一维波动方程的解完全由初始位移和初始速度决定，扰动以速度 \(c\) 向两侧传播。
+
+\subsection{三维波动方程与球面波}
+三维波动方程为
+\begin{equation}
+    \Box u=0,
+    \qquad
+    \Box=\frac{1}{c^2}\partial_t^2-\nabla^2.
+\end{equation}
+在球对称情形下，\(u=u(r,t)\)，方程化为
+\begin{equation}
+    \frac{1}{c^2}u_{tt}
+    -\frac{1}{r^2}\partial_r(r^2u_r)=0.
+\end{equation}
+令
+\begin{equation}
+    v(r,t)=r u(r,t),
+\end{equation}
+则 \(v\) 满足一维波动方程
+\begin{equation}
+    v_{tt}=c^2v_{rr}.
+\end{equation}
+因此
+\begin{equation}
+    u(r,t)=\frac{f(r-ct)+g(r+ct)}{r}.
+\end{equation}
+这就是球面波解：向外传播的球面波为 \(f(r-ct)/r\)，其振幅按 \(1/r\) 衰减。
+
+\subsection{球Bessel方程}
+对一般的三维波动问题，可以在球坐标中分离变量。设
+\begin{equation}
+    u(r,\theta,\varphi,t)
+    =R(r)Y_{lm}(\theta,\varphi)e^{-i\omega t},
+\end{equation}
+并记
+\begin{equation}
+    k=\frac{\omega}{c},
+\end{equation}
+则径向函数满足
+\begin{equation}
+    r^2R''+2rR'
+    +\left[k^2r^2-l(l+1)\right]R=0.
+\end{equation}
+令 \(x=kr\)，得到球Bessel方程
+\begin{equation}
+    x^2R''+2xR'
+    +\left[x^2-l(l+1)\right]R=0.
+\end{equation}
+它的两个线性无关解是球Bessel函数 \(j_l(x)\) 和球Neumann函数 \(y_l(x)\)，通解为
+\begin{equation}
+    R(x)=C_1j_l(x)+C_2y_l(x).
+\end{equation}
+
+\subsection{球Bessel函数}
+球Bessel函数与普通Bessel函数的关系为
+\begin{equation}
+    j_l(x)=\sqrt{\frac{\pi}{2x}}J_{l+1/2}(x),
+\end{equation}
+\begin{equation}
+    y_l(x)=\sqrt{\frac{\pi}{2x}}Y_{l+1/2}(x).
+\end{equation}
+类似地，可以定义球Hankel函数
+\begin{equation}
+    h_l^{(1)}(x)=j_l(x)+iy_l(x),
+    \qquad
+    h_l^{(2)}(x)=j_l(x)-iy_l(x).
+\end{equation}
+它们分别描述向外和向内传播的球面波。
+
+球Bessel函数可以用Rayleigh公式表示：
+\begin{equation}
+    j_l(x)=(-x)^l
+    \left(
+    \frac{1}{x}\frac{\bd}{\bd x}
+    \right)^l
+    \frac{\sin x}{x},
+\end{equation}
+\begin{equation}
+    y_l(x)=-(-x)^l
+    \left(
+    \frac{1}{x}\frac{\bd}{\bd x}
+    \right)^l
+    \frac{\cos x}{x}.
+\end{equation}
+低阶球Bessel函数为
+\begin{equation}
+    j_0(x)=\frac{\sin x}{x},
+    \qquad
+    y_0(x)=-\frac{\cos x}{x},
+\end{equation}
+\begin{equation}
+    j_1(x)=\frac{\sin x}{x^2}-\frac{\cos x}{x},
+    \qquad
+    y_1(x)=-\frac{\cos x}{x^2}-\frac{\sin x}{x}.
+\end{equation}
+当 \(x\to0\) 时，\(j_l(x)\) 保持有限，而 \(y_l(x)\) 发散；当 \(x\gg1\) 时，
+\begin{equation}
+    j_l(x)\sim\frac{1}{x}
+    \sin\left(x-\frac{l\pi}{2}\right),
+\end{equation}
+\begin{equation}
+    y_l(x)\sim-\frac{1}{x}
+    \cos\left(x-\frac{l\pi}{2}\right).
+\end{equation}
+因此球Bessel函数的振幅按 \(1/x\) 衰减，这与球面波振幅按 \(1/r\) 衰减是一致的。
+
+\subsection{平面波展开}
+球Bessel函数的一个重要用途是把平面波展开为球面波。对于波矢 \(\boldsymbol k\) 和位置 \(\boldsymbol r\)，有
+\begin{equation}
+    e^{i\boldsymbol k\cdot\boldsymbol r}
+    =4\pi\sum_{l=0}^{\infty}
+    i^l j_l(kr)
+    \sum_{m=-l}^{l}
+    Y_{lm}(\hat{\boldsymbol k})
+    Y_{lm}^*(\hat{\boldsymbol r}),
+\end{equation}
+其中 \(k=|\boldsymbol k|\)，\(\hat{\boldsymbol k}=\boldsymbol k/k\)，\(\hat{\boldsymbol r}=\boldsymbol r/r\)。这个展开式在散射理论、多极辐射和球面波分解中非常重要。
+
+\subsection{推迟势}
+对带有源项的波动方程
+\begin{equation}
+    \Box u=f,
+\end{equation}
+其物理上常用的解是推迟解
+\begin{equation}
+    u(\boldsymbol r,t)
+    =\frac{1}{4\pi}
+    \int
+    \frac{
+    f\left(\boldsymbol r',t-\frac{|\boldsymbol r-\boldsymbol r'|}{c}\right)
+    }{
+    |\boldsymbol r-\boldsymbol r'|
+    }
+    \,\bd^3r'.
+\end{equation}
+源在 \(\boldsymbol r'\) 处、时刻 \(t'\) 的扰动，要经过时间
+\[
+    \frac{|\boldsymbol r-\boldsymbol r'|}{c}
+\]
+才能到达 \(\boldsymbol r\)。因此 \(t\) 时刻的场由源在较早时刻
+\[
+    t-\frac{|\boldsymbol r-\boldsymbol r'|}{c}
+\]
+的状态决定。这正是电磁学中推迟势的数学来源，也体现了波动方程所描述的因果传播。
+
+\section{超几何函数与合流超几何函数}
+\label{app:hypergeometric}
+
+超几何函数是一大类特殊函数的统一框架。Legendre多项式、Bessel函数、Whittaker函数、误差函数等都可以看成超几何函数或合流超几何函数的特殊情形。理解超几何函数的意义在于：许多看似彼此独立的特殊函数，其实都来自同一个二阶线性微分方程，只是参数和自变量的选取不同。
+
+\subsection{Pochhammer符号与超几何级数}
+先引入Pochhammer符号
+\begin{equation}
+    (a)_n
+    =\frac{\Gamma(a+n)}{\Gamma(a)}
+    =a(a+1)\cdots(a+n-1),
+    \qquad (a)_0=1,
+\end{equation}
+其中 \(\Gamma(z)\) 是Gamma函数，满足
+\begin{equation}
+    \Gamma(z)=\int_0^{\infty}t^{z-1}e^{-t}\,\bd t,
+    \qquad
+    \Gamma(z+1)=z\Gamma(z),
+    \qquad
+    \Gamma(n+1)=n!.
+\end{equation}
+当 \(a\) 为非正整数时，\((a)_n\) 在 \(n\) 足够大后为零，因此相应的超几何级数会截断为多项式。
+
+最一般的广义超几何级数定义为
+\begin{equation}
+    {}_pF_q
+    \left(
+    \begin{matrix}
+        a_1,\dots,a_p\\
+        b_1,\dots,b_q
+    \end{matrix};
+    z
+    \right)
+    =\sum_{n=0}^{\infty}
+    \frac{
+    (a_1)_n\cdots(a_p)_n
+    }{
+    (b_1)_n\cdots(b_q)_n
+    }
+    \frac{z^n}{n!}.
+\end{equation}
+其中 \(p\) 和 \(q\) 分别称为上参数和下参数的个数。若某个下参数 \(b_j\) 为非正整数，则级数通常无定义或需要取极限。
+
+\subsection{Gauss超几何函数}
+最常用的是Gauss超几何函数，即 \(p=2,q=1\) 的情形：
+\begin{equation}
+    {}_2F_1(a,b;c;z)
+    =\sum_{n=0}^{\infty}
+    \frac{(a)_n(b)_n}{(c)_n}
+    \frac{z^n}{n!}.
+\end{equation}
+当 \(|z|<1\) 时，这个级数绝对收敛。在单位圆 \(|z|=1\) 上，若
+\begin{equation}
+    \Re(c-a-b)>0,
+\end{equation}
+则级数绝对收敛；在其他情形下可能需要解释为解析延拓。超几何函数在复平面上一般以 \([1,\infty)\) 为割线，解析延拓后成为多值函数。
+
+Gauss超几何函数满足超几何微分方程
+\begin{equation}
+    z(1-z)w''
+    +\left[c-(a+b+1)z\right]w'
+    -ab\,w=0.
+\end{equation}
+在 \(z=0\) 附近，两个线性无关解为
+\begin{equation}
+    w_1={}_2F_1(a,b;c;z),
+\end{equation}
+\begin{equation}
+    w_2=z^{1-c}
+    {}_2F_1(a-c+1,b-c+1;2-c;z).
+\end{equation}
+当 \(c\) 为整数时，这两个解可能退化为线性相关，需要引入对数解。
+
+超几何方程还可以用Riemann P符号紧凑地表示为
+\begin{equation}
+    w
+    =P
+    \left\{
+    \begin{matrix}
+        0 & 1 & \infty & \\
+        0 & 0 & a & z\\
+        1-c & c-a-b & b &
+    \end{matrix}
+    \right\}.
+\end{equation}
+这个记号同时记录了三个正则奇点处的指标，是研究超几何方程解析结构的一种非常方便的形式。
+
+\subsection{积分表示}
+Gauss超几何函数有Euler积分表示：
+\begin{equation}
+    {}_2F_1(a,b;c;z)
+    =\frac{\Gamma(c)}{\Gamma(b)\Gamma(c-b)}
+    \int_0^1
+    t^{b-1}(1-t)^{c-b-1}(1-zt)^{-a}
+    \,\bd t,
+\end{equation}
+其中
+\begin{equation}
+    \Re c>\Re b>0,
+    \qquad
+    |\arg(1-z)|<\pi.
+\end{equation}
+这个表示把超几何函数写成含参量的积分，便于研究解析延拓和渐近行为。
+
+另一个重要表示是Barnes积分：
+\begin{equation}
+    {}_2F_1(a,b;c;z)
+    =\frac{\Gamma(c)}{\Gamma(a)\Gamma(b)}
+    \frac{1}{2\pi i}
+    \int_{-i\infty}^{i\infty}
+    \frac{
+    \Gamma(a+s)\Gamma(b+s)\Gamma(-s)
+    }{
+    \Gamma(c+s)
+    }
+    (-z)^s
+    \,\bd s,
+\end{equation}
+其中积分围道取在适当位置，使 Gamma 函数的极点分别位于围道两侧。Barnes 积分是一种 Mellin–Barnes 型表示，在解析延拓和渐近展开中非常有用。
+
+\subsection{变换公式}
+超几何函数满足大量变换关系。最基本的Euler变换为
+\begin{equation}
+    {}_2F_1(a,b;c;z)
+    =(1-z)^{c-a-b}
+    {}_2F_1(c-a,c-b;c;z).
+\end{equation}
+Pfaff变换为
+\begin{equation}
+    {}_2F_1(a,b;c;z)
+    =(1-z)^{-a}
+    {}_2F_1\left(
+    a,c-b;c;\frac{z}{z-1}
+    \right),
+\end{equation}
+\begin{equation}
+    {}_2F_1(a,b;c;z)
+    =(1-z)^{-b}
+    {}_2F_1\left(
+    c-a,b;c;\frac{z}{z-1}
+    \right).
+\end{equation}
+这些变换把自变量 \(z\) 换成 \(z/(z-1)\)，同时改变参数，因此可以把一个区域内的解延拓到另一个区域。
+
+Gauss还给出了在 \(z=1\) 处的求和公式：
+\begin{equation}
+    {}_2F_1(a,b;c;1)
+    =\frac{
+    \Gamma(c)\Gamma(c-a-b)
+    }{
+    \Gamma(c-a)\Gamma(c-b)
+    },
+    \qquad
+    \Re(c-a-b)>0.
+\end{equation}
+此外，超几何方程在三个奇点附近共有Kummer的24个解，它们通过Euler和Pfaff型变换相互联系。相邻参数之间还满足一组contiguous relations，可以用来递推计算超几何函数。
+
+\subsection{特殊情形}
+超几何函数包含大量初等函数和已知特殊函数。最简单的例子是
+\begin{equation}
+    {}_2F_1(a,b;b;z)=(1-z)^{-a},
+\end{equation}
+\begin{equation}
+    {}_2F_1(1,1;2;z)
+    =-\frac{\ln(1-z)}{z},
+\end{equation}
+\begin{equation}
+    {}_2F_1\left(
+    \frac12,1;\frac32;z^2
+    \right)
+    =\frac{\operatorname{artanh}z}{z},
+\end{equation}
+\begin{equation}
+    {}_2F_1\left(
+    \frac12,\frac12;\frac32;z^2
+    \right)
+    =\frac{\arcsin z}{z}.
+\end{equation}
+这些公式说明，很多初等函数的积分和反函数都可以统一写成超几何函数。
+
+Legendre多项式可以表示为
+\begin{equation}
+    P_l(x)
+    ={}_2F_1\left(
+    -l,l+1;1;\frac{1-x}{2}
+    \right).
+\end{equation}
+Chebyshev多项式可以表示为
+\begin{equation}
+    T_n(x)
+    ={}_2F_1\left(
+    -n,n;\frac12;\frac{1-x}{2}
+    \right).
+\end{equation}
+更一般地，Jacobi多项式为
+\begin{equation}
+    P_n^{(\alpha,\beta)}(x)
+    =\frac{(\alpha+1)_n}{n!}
+    {}_2F_1\left(
+    -n,n+\alpha+\beta+1;\alpha+1;
+    \frac{1-x}{2}
+    \right).
+\end{equation}
+Legendre多项式和Chebyshev多项式都是Jacobi多项式的特殊情形。
+
+Bessel函数则对应 \({}_0F_1\)：
+\begin{equation}
+    J_\nu(z)
+    =\frac{(z/2)^\nu}{\Gamma(\nu+1)}
+    {}_0F_1\left(
+    ;\nu+1;-\frac{z^2}{4}
+    \right).
+\end{equation}
+因此Bessel函数也可以看成超几何函数在合流极限下的一个特例。
+
+\subsection{合流超几何函数}
+当Gauss超几何函数的两个奇点合并时，就得到合流超几何函数。最常用的合流超几何函数是Kummer函数
+\begin{equation}
+    {}_1F_1(a;c;z)
+    =\sum_{n=0}^{\infty}
+    \frac{(a)_n}{(c)_n}
+    \frac{z^n}{n!}.
+\end{equation}
+它满足Kummer方程
+\begin{equation}
+    z w''+(c-z)w'-a w=0.
+\end{equation}
+在 \(z=0\) 附近，两个线性无关解为
+\begin{equation}
+    w_1={}_1F_1(a;c;z),
+\end{equation}
+\begin{equation}
+    w_2=z^{1-c}
+    {}_1F_1(a-c+1;2-c;z).
+\end{equation}
+第二类合流超几何函数记为 \(U(a,c,z)\)，它可以通过积分表示定义为
+\begin{equation}
+    U(a,c,z)
+    =\frac{1}{\Gamma(a)}
+    \int_0^{\infty}
+    e^{-zt}t^{a-1}(1+t)^{c-a-1}
+    \,\bd t,
+    \qquad
+    \Re a>0.
+\end{equation}
+Kummer函数满足变换
+\begin{equation}
+    {}_1F_1(a;c;z)
+    =e^z{}_1F_1(c-a;c;-z).
+\end{equation}
+合流超几何函数可以看成Gauss超几何函数的极限：
+\begin{equation}
+    {}_1F_1(a;c;z)
+    =\lim_{b\to\infty}
+    {}_2F_1\left(a,b;c;\frac{z}{b}\right).
+\end{equation}
+这正是“合流”一词的来源：两个正则奇点在极限下合并为一个。
+
+合流超几何函数与Whittaker函数密切相关：
+\begin{equation}
+    M_{\kappa,\mu}(z)
+    =z^{\mu+1/2}e^{-z/2}
+    {}_1F_1\left(
+    \mu-\kappa+\frac12;2\mu+1;z
+    \right),
+\end{equation}
+\begin{equation}
+    W_{\kappa,\mu}(z)
+    =z^{\mu+1/2}e^{-z/2}
+    U\left(
+    \mu-\kappa+\frac12,2\mu+1,z
+    \right).
+\end{equation}
+误差函数也可以用合流超几何函数表示：
+\begin{equation}
+    \operatorname{erf}z
+    =\frac{2z}{\sqrt{\pi}}
+    {}_1F_1\left(
+    \frac12;\frac32;-z^2
+    \right).
+\end{equation}
+不完全Gamma函数满足
+\begin{equation}
+    \gamma(a,z)
+    =\frac{z^a}{a}
+    {}_1F_1(a;1+a;-z).
+\end{equation}
+
+\subsection{广义超几何函数}
+一般的 \({}_pF_q\) 级数可以看成Gauss超几何函数和合流超几何函数的推广。其收敛性取决于 \(p,q\)：
+\begin{itemize}
+    \item 若 \(p\le q\)，级数对整个复平面收敛，定义整函数；
+    \item 若 \(p=q+1\)，级数在 \(|z|<1\) 内收敛，在 \(|z|=1\) 上的收敛性依赖于参数；
+    \item 若 \(p>q+1\)，除截断情形外级数发散，只能通过解析延拓定义。
+\end{itemize}
+广义超几何函数满足微分方程
+\begin{equation}
+    \left[
+    \theta\prod_{j=1}^{q}(\theta+b_j-1)
+    -z\prod_{i=1}^{p}(\theta+a_i)
+    \right]w=0,
+    \qquad
+    \theta=z\frac{\bd}{\bd z}.
+\end{equation}
+常见的几个层次为
+\begin{equation}
+    {}_0F_1(;c;z),
+    \qquad
+    {}_1F_1(a;c;z),
+    \qquad
+    {}_2F_1(a,b;c;z).
+\end{equation}
+它们分别对应Bessel型、合流型和Gauss型方程。
+
+\subsection{多变量与更一般的形式}
+超几何函数还可以推广到多个变量。Appell函数是最常见的双变量推广，其中 \(F_1\) 定义为
+\begin{equation}
+    F_1(a;b_1,b_2;c;x,y)
+    =\sum_{m,n=0}^{\infty}
+    \frac{
+    (a)_{m+n}(b_1)_m(b_2)_n
+    }{
+    (c)_{m+n}m!n!
+    }
+    x^m y^n.
+\end{equation}
+此外还有 \(F_2,F_3,F_4\) 等不同形式的Appell函数，以及把它们推广到更多变量的Lauricella函数。这些多变量超几何函数常出现在统计物理、可积系统和共形场论中。
+
+更一般地，Meijer G函数通过Mellin--Barnes积分统一了大量特殊函数，许多超几何函数和Bessel函数都可以写成Meijer G函数的特殊情形。其定义为
+\begin{equation}
+    G_{p,q}^{m,n}
+    \left(
+    z
+    \middle|
+    \begin{matrix}
+        a_1,\dots,a_p\\
+        b_1,\dots,b_q
+    \end{matrix}
+    \right)
+    =\frac{1}{2\pi i}
+    \int_L
+    \frac{
+    \prod_{j=1}^{m}\Gamma(b_j-s)
+    \prod_{j=1}^{n}\Gamma(1-a_j+s)
+    }{
+    \prod_{j=m+1}^{q}\Gamma(1-b_j+s)
+    \prod_{j=n+1}^{p}\Gamma(a_j-s)
+    }
+    z^s\,\bd s,
+\end{equation}
+其中 \(L\) 是适当的Mellin--Barnes围道。Meijer G函数不是初等函数，但它提供了一个非常一般的统一框架。
+
+另一类常见推广是q-超几何函数，它把普通超几何级数中的Pochhammer符号替换为q-Pochhammer符号。例如
+\begin{equation}
+    {}_2\phi_1(a,b;c;q,z)
+    =\sum_{n=0}^{\infty}
+    \frac{
+    (a;q)_n(b;q)_n
+    }{
+    (c;q)_n(q;q)_n
+    }
+    z^n,
+\end{equation}
+其中
+\begin{equation}
+    (a;q)_n
+    =\prod_{k=0}^{n-1}(1-aq^k).
+\end{equation}
+当 \(q\to1\) 时，q-超几何函数退化为普通超几何函数。它们在可积模型、量子群和组合数学中具有重要地位。
+
+\subsection{形式总结}
+下表总结本节介绍的几种主要形式。
+\begin{center}
+\begin{tabular}{lll}
+\hline
+名称 & 记号 & 主要特征 \\
+\hline
+Gauss超几何函数 & \({}_2F_1(a,b;c;z)\) & 两个正则奇点，最常用 \\
+合流超几何函数 & \({}_1F_1(a;c;z)\) & 两个奇点合并，Kummer方程 \\
+Bessel型 & \({}_0F_1(;c;z)\) & 与Bessel函数相关 \\
+广义超几何函数 & \({}_pF_q\) & 任意数目的上下参数 \\
+Appell函数 & \(F_1,F_2,F_3,F_4\) & 双变量推广 \\
+Meijer G函数 & \(G_{p,q}^{m,n}\) & Mellin--Barnes积分统一形式 \\
+q-超几何函数 & \({}_2\phi_1\) & q-变形，\(q\to1\) 回到经典情形 \\
+\hline
+\end{tabular}
+\end{center}
+这些形式之间的关系并不是简单的集合包含，而是“特殊情形”与“合流极限”的关系。粗略地说，Gauss超几何函数是 \({}_pF_q\) 中 \(p=2,q=1\) 的特例；合流超几何函数是Gauss超几何函数在两个奇点合并时的极限；Bessel型函数又是合流超几何函数的进一步极限。Meijer G函数则把这些形式统一为Mellin--Barnes积分。Appell函数和q-超几何函数分别从多变量和q-变形两个方向推广了经典超几何函数。
+
+实际使用时，最重要的仍然是 Gauss 超几何函数和合流超几何函数。前者统一了 Legendre、Chebyshev、Jacobi 等正交多项式；后者统一了 Bessel、Whittaker、误差函数等常见特殊函数。
 
 
 \end{document}
