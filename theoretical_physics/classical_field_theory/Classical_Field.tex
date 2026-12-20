@@ -81,12 +81,138 @@
 
 \section{连续介质}
 \label{sec:continuity}
+
 连续介质假设是宏观力学中最基本的一条模型假设。它认为：在人们关心的宏观尺度上，真实物质虽然由大量离散的分子、原子或颗粒组成，但可以近似看成连续地充满其所占据的空间，内部没有空隙。于是，物质的密度、速度、压强、温度、应力等物理量可以在空间每一点和时间每一时刻定义，并随空间和时间连续变化。
 
 换句话说，连续介质假设把离散的分子系统“抹平”为一个连续场。它并不否认分子和原子的存在，而是说：当我们研究宏观流动、变形和传热时，分子尺度上的离散性和随机涨落可以忽略，物质可当作连续体处理。
 
-从数学上看，我们可以把宏观的物体分割为一系列无穷小的体积元考虑其局部微观的力学性质，但是这些无穷小的体积元测度又同时相对于原子分子而言是极大的，这每个体积元都包含了趋近于无穷多的原子分子，因此其又体现了宏观的热力学性质。这样的“相对于宏观而言为无穷小，相对于微观而言又无穷大”的尺度通常也称之为介观尺度。
+从数学上看，我们可以把宏观物体分割为一系列无穷小的体积元来考虑其局部力学性质；但这些体积元相对于原子分子而言又足够大，包含数量极多的分子，因此仍能体现宏观的热力学性质。这种“相对于宏观无穷小、相对于微观无穷大”的尺度通常称为介观尺度。连续介质模型正是在这个尺度上建立起来的。
 
+连续介质假设是否成立，可以用分子平均自由程 \(\lambda\) 与宏观特征长度 \(L\) 的比值来判断。定义 Knudsen 数
+\begin{equation}
+\mathrm{Kn}=\frac{\lambda}{L}.
+\end{equation}
+当 \(\mathrm{Kn}\ll1\) 时，分子碰撞足够频繁，流体在宏观上表现为连续介质；当 \(\mathrm{Kn}\) 不再远小于 \(1\) 时，就必须考虑分子的离散性和非平衡效应。例如稀薄气体、微尺度流动以及激波内部，连续介质近似都可能失效。除连续性外，通常还要求局部热力学平衡，这样才能在每一点定义温度、压强、熵和内能等热力学量。
+
+\subsection{Reynolds 输运定理}
+
+连续介质中的守恒律通常先对“随流体运动的体积”写出，再转化为空间中的微分方程。设 \(V(t)\) 是随流体一起运动的物质体积，其边界上的每一点都以当地流体速度运动。对某个单位体积的物理量 \(f(t,\boldsymbol x)\)，其总和的物质变化率为
+\begin{equation}
+\frac{d}{dt}\int_{V(t)}f(t,\boldsymbol x)\,dV.
+\end{equation}
+由于积分区域本身在运动，不能直接把时间导数移进积分号内。利用体积随流体运动的运动学关系，可以得到 Reynolds 输运定理
+\begin{equation}
+\frac{d}{dt}\int_{V(t)}f\,dV
+=
+\int_{V(t)}
+\left[
+\frac{\partial f}{\partial t}
++\nabla\cdot(f\boldsymbol v)
+\right]dV.
+\end{equation}
+右边第一项表示场 \(f\) 在固定空间点处的局部变化，第二项表示 \(f\) 随流体运动穿过体积边界的净输运。对矢量场 \(\boldsymbol f\)，同样的公式逐分量成立：
+\begin{equation}
+\frac{d}{dt}\int_{V(t)}\boldsymbol f\,dV
+=
+\int_{V(t)}
+\left[
+\frac{\partial\boldsymbol f}{\partial t}
++\nabla\cdot(\boldsymbol f\otimes\boldsymbol v)
+\right]dV.
+\end{equation}
+Reynolds 输运定理是把“质点系守恒”翻译成“空间场方程”的关键工具；下面推导连续性方程时就会看到它的作用。
+
+\subsection{连续性方程}
+
+质量守恒是流体力学中最基本的守恒律。对任意随流体运动的物质体积 \(V(t)\)，其内部质量不随时间改变：
+\begin{equation}
+\frac{d}{dt}\int_{V(t)}\rho\,dV=0.
+\end{equation}
+把 Reynolds 输运定理用于 \(f=\rho\)，得到
+\begin{equation}
+\int_{V(t)}
+\left[
+\frac{\partial\rho}{\partial t}
++\nabla\cdot(\rho\boldsymbol v)
+\right]dV=0.
+\end{equation}
+由于物质体积 \(V(t)\) 可以任意选取，且被积函数连续，因此括号中的量必须处处为零：
+\begin{equation}
+\frac{\partial\rho}{\partial t}
++\nabla\cdot(\rho\boldsymbol v)=0.
+\end{equation}
+这就是连续性方程，也称质量守恒方程。它的物理含义是：单位体积内质量的局部减少量，等于单位时间内从该体积边界流出的质量通量。
+
+若改用固定在空间中的控制体 \(V\)，质量守恒可以写成积分形式
+\begin{equation}
+\frac{d}{dt}\int_V\rho\,dV
++
+\oint_{\partial V}\rho\boldsymbol v\cdot\hat{\boldsymbol n}\,dS=0,
+\end{equation}
+其中 \(\hat{\boldsymbol n}\) 是控制体表面的外法线。第一项是控制体内质量的变化率，第二项是净流出控制体的质量流量。对定常流动，第一项为零，于是流入与流出的质量流量相等。
+
+这里 \(\nabla\cdot\boldsymbol v\) 有明确的运动学意义：它是流体元的相对体积膨胀率。对一个小物质体积 \(\delta V\)，有
+\begin{equation}
+\nabla\cdot\boldsymbol v
+=
+\frac{1}{\delta V}\frac{d(\delta V)}{dt}.
+\end{equation}
+因此 \(\nabla\cdot\boldsymbol v>0\) 表示流体元在膨胀，密度倾向于减小；\(\nabla\cdot\boldsymbol v<0\) 表示流体元在压缩，密度倾向于增大。
+
+对于不可压缩流体，每个流体元在运动过程中保持自身密度不变。在Euler图像中，这一条件连同连续性方程给出
+\begin{equation}
+\nabla\cdot\boldsymbol v=0.
+\end{equation}
+这就是不可压缩流动的速度场约束。需要强调的是，“不可压缩”并不等于“密度处处相同”：密度可以随空间位置变化，例如分层海水，但只要每个流体元在运动过程中不改变自身密度，就仍然满足 \(\nabla\cdot\boldsymbol v=0\)。反过来，若密度处处均匀且不随时间变化，则不仅流动不可压缩，而且 \(\rho\) 为常数。物质导数的定义以及不可压缩条件的等价写法，将在后面Euler图像一节中给出。
+
+\subsection{流线、迹线与速度梯度}
+
+描述流动时，常用流线和迹线来可视化速度场。流线是在某一固定时刻与速度场处处相切的曲线，其参数方程满足
+\begin{equation}
+\frac{d\boldsymbol x}{ds}
+=\lambda(s)\,\boldsymbol v(t,\boldsymbol x(s)),
+\end{equation}
+其中 \(\lambda(s)\) 是任意非零参数因子；通常取 \(\lambda=1/|\boldsymbol v|\)，使 \(s\) 为弧长。流线给出的是某一瞬间的速度方向分布，不同时刻的流线一般不同。
+
+迹线则是单个流体质点在一段时间内走过的轨迹，满足
+\begin{equation}
+\frac{d\boldsymbol x}{dt}
+=\boldsymbol v(t,\boldsymbol x(t)),
+\qquad
+\boldsymbol x(t_0)=\boldsymbol x_0.
+\end{equation}
+在定常流动中，流线与迹线重合；在非定常流动中，二者一般不同。另一种常用的可视化曲线是脉线，它由连续释放的示踪粒子在同一时刻的位置连成，常用于实验观察。三种曲线在定常流动中重合，在非定常流动中需要区分。
+
+速度场的空间变化由速度梯度张量 \(\nabla\boldsymbol v\) 描述，其分量为
+\begin{equation}
+(\nabla\boldsymbol v)_{ij}
+=\frac{\partial v_i}{\partial x_j}.
+\end{equation}
+速度梯度可以分解为对称部分和反对称部分：
+\begin{equation}
+\nabla\boldsymbol v
+=
+\mathbb S+\mathbb A,
+\end{equation}
+其中
+\begin{equation}
+\mathbb S
+=
+\frac12\left[
+\nabla\boldsymbol v+(\nabla\boldsymbol v)^T
+\right],
+\qquad
+\mathbb A
+=
+\frac12\left[
+\nabla\boldsymbol v-(\nabla\boldsymbol v)^T
+\right].
+\end{equation}
+对称部分 \(\mathbb S\) 称为变形率张量，描述流体元的拉伸、压缩和剪切变形；反对称部分 \(\mathbb A\) 描述流体元的局部刚性旋转，并与涡量
+\begin{equation}
+\boldsymbol\omega=\nabla\times\boldsymbol v
+\end{equation}
+密切相关。理想流体没有粘性，因此应力中不出现由 \(\mathbb S\) 引起的粘性项；但在粘性流体中，正是变形率张量决定了粘性应力。这部分内容将在后面的涡量动力学和 Navier--Stokes 方程中继续展开。
 
 \section{Lagrange图像与作用量原理}
 \label{sec:lagrange_picture}
@@ -113,7 +239,7 @@ d^3x=J\,d^3a.
 \begin{equation}
 \rho=\frac{\rho_0}{J}.
 \end{equation}
-这说明在拉格朗日图像中，密度不是独立变量，而是由轨迹的雅可比行列式决定的。流体元之间不发生热传导，且理想流体没有粘性耗散，因此每个流体元的熵在运动过程中保持不变：
+这说明在Lagrange图像中，密度不是独立变量，而是由轨迹的雅可比行列式决定的。流体元之间不发生热传导，且理想流体没有粘性耗散，因此每个流体元的熵在运动过程中保持不变：
 \begin{equation}
 s(t,x(t,a))=s_0(a).
 \end{equation}
@@ -130,7 +256,7 @@ p=\rho^2\left(\frac{\partial \varepsilon}{\partial \rho}\right)_s.
 \end{equation}
 这两个关系将内能函数与温度、压强联系起来；下面将会看到，压强正是内能对体积变化的响应。
 
-% \subsection{拉格朗日图像下的流体作用量}
+% \subsection{Lagrange图像下的流体作用量}
 
 对于由许多质点组成的力学系统，作用量通常写成“动能减势能”。在连续介质中，我们把对离散质点的求和替换为对质量元的积分：动能密度为 \(\rho_0\dot x^2/2\)，而内能 \(\varepsilon\) 扮演局域相互作用势能的角色。取作用量为“动能减内能”：
 \begin{equation}
@@ -140,11 +266,11 @@ S[x]=\int dt\int d^3a\;\rho_0(a)\left[\frac12 \dot x^2-\varepsilon(\rho,s)\right
 \begin{equation}
 \rho=\frac{\rho_0}{J},\qquad s=s_0(a).
 \end{equation}
-这里积分的测度是初始质量密度 \(\rho_0(a)d^3a\)，因为每个质量元的质量在运动中守恒。利用 \(\rho_0 d^3a=\rho d^3x\)，也可以把同一作用量写成欧拉空间中的形式
+这里积分的测度是初始质量密度 \(\rho_0(a)d^3a\)，因为每个质量元的质量在运动中守恒。利用 \(\rho_0 d^3a=\rho d^3x\)，也可以把同一作用量写成Euler空间中的形式
 \begin{equation}
 S=\int dt\int d^3x\;\rho\left[\frac12 v^2-\varepsilon(\rho,s)\right].
 \end{equation}
-不过在拉格朗日图像中，流体质点的轨迹 \(x(t,a)\) 才是基本场，\(\rho\) 和 \(s\) 都由轨迹确定；质量守恒已经包含在 \(\rho=\rho_0/J\) 中，因此只需对 \(x(t,a)\) 变分。
+不过在Lagrange图像中，流体质点的轨迹 \(x(t,a)\) 才是基本场，\(\rho\) 和 \(s\) 都由轨迹确定；质量守恒已经包含在 \(\rho=\rho_0/J\) 中，因此只需对 \(x(t,a)\) 变分。
 
 变分时固定时间端点 \(\delta x(t_1,a)=\delta x(t_2,a)=0\)；空间边界上取周期性边界条件或固定边界条件，保证对空间坐标分部积分时边界项消失。由于作用量只依赖于轨迹及其一阶导数，所求运动方程将是关于 \(x(t,a)\) 的二阶偏微分方程。
 
@@ -232,7 +358,7 @@ L=\rho_0\left[\frac12 \dot x^2-\varepsilon(\rho,s)\right].
 p\,J\,(F^{-1})_{ji}
 \right].
 \end{equation}
-这正是拉格朗日形式的动量方程。它也可以写成标准欧拉--拉格朗日方程的形式：
+这正是Lagrange形式的动量方程。它也可以写成标准Euler--Lagrange方程的形式：
 \begin{equation}
 \frac{d}{dt}\frac{\partial L}{\partial \dot x_i}
 +
@@ -246,11 +372,11 @@ p\,J\,(F^{-1})_{ji}
 =
 p\,J\,(F^{-1})_{ji}.
 \end{equation}
-注意这里对 \(a_j\) 的导数来自 \(L\) 对形变梯度 \(F_{ij}=\partial x_i/\partial a_j\) 的依赖，而不是对 \(x_i\) 的显式依赖；在拉格朗日图像中 \(L\) 不显含 \(x_i\)，只通过 \(F_{ij}\) 和 \(\dot x_i\) 依赖轨迹。
+注意这里对 \(a_j\) 的导数来自 \(L\) 对形变梯度 \(F_{ij}=\partial x_i/\partial a_j\) 的依赖，而不是对 \(x_i\) 的显式依赖；在Lagrange图像中 \(L\) 不显含 \(x_i\)，只通过 \(F_{ij}\) 和 \(\dot x_i\) 依赖轨迹。
 
-% \subsection{化为欧拉方程}
+% \subsection{化为Euler方程}
 
-要把拉格朗日形式的方程化为通常的欧拉方程，需要把对物质标签 \(a\) 的散度改写为对空间坐标 \(x\) 的散度。为此使用 Piola 恒等式
+要把Lagrange形式的方程化为通常的Euler方程，需要把对物质标签 \(a\) 的散度改写为对空间坐标 \(x\) 的散度。为此使用 Piola 恒等式
 \begin{equation}
 \frac{\partial}{\partial a_j}\left[J\,(F^{-1})_{ji}\right]=0.
 \end{equation}
@@ -286,7 +412,7 @@ p\,J\,(F^{-1})_{ji}
 =
 J\,\frac{\partial p}{\partial x_i}.
 \end{equation}
-代入拉格朗日动量方程可得
+代入Lagrange动量方程可得
 \begin{equation}
 \rho_0 \ddot x_i=-J\frac{\partial p}{\partial x_i}.
 \end{equation}
@@ -311,7 +437,7 @@ J\,\frac{\partial p}{\partial x_i}.
 \frac{D}{Dt}=\frac{\partial}{\partial t}+\boldsymbol v\cdot\nabla.
 \end{equation}
 
-除了动量方程，拉格朗日图像中的质量守恒和熵守恒在欧拉图像中分别表现为连续性方程与熵的对流方程。由质量元守恒可以得到
+除了动量方程，Lagrange图像中的质量守恒和熵守恒在Euler图像中分别表现为连续性方程与熵的对流方程。由质量元守恒可以得到
 \begin{equation}
 \frac{\partial \rho}{\partial t}+\nabla\cdot(\rho\boldsymbol v)=0.
 \end{equation}
@@ -338,23 +464,70 @@ p=p(\rho,s),
 &p=p(\rho,s).
 \end{aligned}}
 \end{equation}
-正压情形下最后只需 \(p=p(\rho)\)。这就是从拉格朗日图像构造流体作用量并变分得到的理想流体欧拉方程。
+正压情形下最后只需 \(p=p(\rho)\)。这就是从Lagrange图像构造流体作用量并变分得到的理想流体Euler方程。
 
 \section{Euler图像与流速场}
 \label{sec:euler_eq}
-欧拉图像直接以空间点 \(x\) 和时间 \(t\) 为自变量，基本场取为密度、速度和熵
+
+在连续介质中，流体的状态由定义在时空点 \((t,\boldsymbol x)\) 上的场描述。Euler图像直接以空间点 \(\boldsymbol x\) 和时间 \(t\) 为自变量，基本场取为密度、速度、压强、熵和温度
 \begin{equation}
 \rho=\rho(t,\boldsymbol x),\qquad
 \boldsymbol v=\boldsymbol v(t,\boldsymbol x),\qquad
-s=s(t,\boldsymbol x).
+p=p(t,\boldsymbol x),\qquad
+s=s(t,\boldsymbol x),\qquad
+T=T(t,\boldsymbol x).
 \end{equation}
-与拉格朗日图像不同，质量守恒和熵守恒不再自动包含在坐标 \(x(t,a)\) 中，因此必须在变分原理中把它们作为约束引入。引入拉格朗日乘子 \(\phi(t,\boldsymbol x)\) 和 \(\theta(t,\boldsymbol x)\)，分别用来强制质量守恒和熵守恒；它们本身不是新的物理场，只是实现约束的辅助变量。
+其中 \(\rho\) 是质量密度，\(\boldsymbol v\) 是速度场，\(p\) 是压强，\(s\) 是单位质量熵，\(T\) 是温度。更一般地，流体内部的相互作用还可以用应力张量 \(\sigma_{ij}(t,\boldsymbol x)\) 描述。
 
-记物质导数为
+这种“在固定空间点观察流体”的描述称为Euler图像。上一节的Lagrange图像跟随每一个流体质点，把质点的初始位置作为标签；Euler图像则以空间点和时间为自变量。两种图像描述同一个物理系统，只是自变量不同：Euler图像以 \((t,\boldsymbol x)\) 为自变量，Lagrange图像以 \((t,a)\) 为自变量。
+
+考虑一个标量场 \(f(t,\boldsymbol x)\)。如果观察者跟随一个流体质点运动，其轨迹为 \(\boldsymbol x=\boldsymbol x(t)\)，满足
 \begin{equation}
-D_t=\partial_t+\boldsymbol v\cdot\nabla,
+\frac{d\boldsymbol x}{dt}=\boldsymbol v(t,\boldsymbol x(t)),
 \end{equation}
-它表示跟随流体元运动时物理量的变化率。单位质量内能的热力学关系仍为
+那么观察到的 \(f\) 的变化率为
+\begin{equation}
+\frac{d}{dt}f(t,\boldsymbol x(t))
+=
+\frac{\partial f}{\partial t}
++\frac{d\boldsymbol x}{dt}\cdot\nabla f
+=
+\frac{\partial f}{\partial t}
++\boldsymbol v\cdot\nabla f.
+\end{equation}
+这个导数称为物质导数，记作
+\begin{equation}
+D_t=\frac{\partial}{\partial t}
++\boldsymbol v\cdot\nabla.
+\end{equation}
+其中 \(\partial_t f\) 是固定空间点处的局部变化率，\(\boldsymbol v\cdot\nabla f\) 是流体元从一个位置运动到另一个位置时感受到的对流变化率。
+
+把物质导数作用于速度场，就得到流体质点的加速度：
+\begin{equation}
+\boldsymbol a=D_t\boldsymbol v
+=
+\frac{\partial\boldsymbol v}{\partial t}
++(\boldsymbol v\cdot\nabla)\boldsymbol v.
+\end{equation}
+第一项 \(\partial_t\boldsymbol v\) 是当地加速度，第二项 \((\boldsymbol v\cdot\nabla)\boldsymbol v\) 是对流加速度。即使流动定常，\(\partial_t\boldsymbol v=0\)，只要流线弯曲或流管截面积变化，流体质点仍然可以有加速度。
+
+利用物质导数，前面得到的连续性方程可以写成
+\begin{equation}
+D_t\rho+\rho\nabla\cdot\boldsymbol v=0.
+\end{equation}
+对于不可压缩流体，每个流体元的密度在运动过程中保持不变，即
+\begin{equation}
+D_t\rho=0.
+\end{equation}
+代入连续性方程立刻得到
+\begin{equation}
+\nabla\cdot\boldsymbol v=0.
+\end{equation}
+这与前面在连续介质一节中给出的不可压缩条件一致。
+
+与Lagrange图像不同，质量守恒和熵守恒不再自动包含在坐标 \(x(t,a)\) 中，因此必须在变分原理中把它们作为约束引入。引入Lagrange乘子 \(\phi(t,\boldsymbol x)\) 和 \(\theta(t,\boldsymbol x)\)，分别用来强制质量守恒和熵守恒；它们本身不是新的物理场，只是实现约束的辅助变量。
+
+单位质量内能的热力学关系仍为
 \begin{equation}
 d\varepsilon=T\,ds+\frac{p}{\rho^2}\,d\rho,
 \end{equation}
@@ -372,9 +545,9 @@ dh=d\varepsilon+d\left(\frac{p}{\rho}\right)
 =T\,ds+\frac{1}{\rho}dp.
 \end{equation}
 
-% \subsection{欧拉图像下的作用量}
+% \subsection{Euler图像下的作用量}
 
-Euler图像中的作用量仍然取“动能密度减内能密度”，但要把连续性方程与熵的对流方程作为约束乘上拉格朗日乘子加入：
+Euler图像中的作用量仍然取“动能密度减内能密度”，但要把连续性方程与熵的对流方程作为约束乘上Lagrange乘子加入：
 \begin{equation}
 \boxed{
 S[\rho,\boldsymbol v,s,\phi,\theta]
@@ -389,7 +562,7 @@ S[\rho,\boldsymbol v,s,\phi,\theta]
 \end{equation}
 逐项说明其含义：
 \begin{itemize}
-\item 第一项 \(\rho(\frac12|\boldsymbol v|^2-\varepsilon)\) 是流体的拉格朗日密度，即动能密度减内能密度；
+\item 第一项 \(\rho(\frac12|\boldsymbol v|^2-\varepsilon)\) 是流体的Lagrange密度，即动能密度减内能密度；
 \item 第二项中的 \(\phi(\partial_t\rho+\nabla\cdot(\rho\boldsymbol v))\) 是质量守恒约束，乘子为 \(\phi\)；
 \item 第三项中的 \(\rho\theta D_t s\) 是熵守恒约束。因为
 \begin{equation}
@@ -637,9 +810,9 @@ D_t\boldsymbol v=-\frac{1}{\rho}\nabla p,
 \end{equation}
 这说明在理想流体中，单位质量流体元的加速度完全由压强梯度决定：流体从高压区被推向低压区，而内能中由密度变化产生的项恰好组合成压强梯度。
 
-\subsection{理想流体方程组}
+% \subsection{理想流体方程组}
 
-综合质量守恒、动量方程、熵守恒和状态方程，得到欧拉图像下的理想流体方程：
+综合质量守恒、动量方程、熵守恒和状态方程，得到Euler图像下的理想流体方程：
 \begin{equation}
 \boxed{
 \begin{aligned}
@@ -658,12 +831,255 @@ D_t\boldsymbol v=-\frac{1}{\rho}\nabla p,
 \begin{equation}
 \nabla\times\boldsymbol v=-\nabla\theta\times\nabla s.
 \end{equation}
-因此单个 Clebsch 对 \((\phi,\theta)\) 配合熵 \(s\) 只能表示一类特殊的有旋流动：其涡量由 \(\nabla\theta\) 与 \(\nabla s\) 的叉积给出。一般有旋的正压流动需要额外的 Clebsch 势对，或直接采用上面更一般的拉格朗日图像。若流动无旋，则可取 \(\theta=0\)，此时 \(\boldsymbol v=\nabla\phi\)，速度场是标量势的梯度。
+因此单个 Clebsch 对 \((\phi,\theta)\) 配合熵 \(s\) 只能表示一类特殊的有旋流动：其涡量由 \(\nabla\theta\) 与 \(\nabla s\) 的叉积给出。一般有旋的正压流动需要额外的 Clebsch 势对，或直接采用上面更一般的Lagrange图像。若流动无旋，则可取 \(\theta=0\)，此时 \(\boldsymbol v=\nabla\phi\)，速度场是标量势的梯度。
 
-这套欧拉图像变分得到的结果与拉格朗日图像变分得到的理想流体方程完全一致。若存在单位质量外力 \(\boldsymbol f\)，只需在动量方程右端再加上 \(\boldsymbol f\)。
+这套Euler图像变分得到的结果与Lagrange图像变分得到的理想流体方程完全一致。若存在单位质量外力 \(\boldsymbol f\)，只需在动量方程右端再加上 \(\boldsymbol f\)。
 
 \section{流体静力学}
 \label{sec:hydrostatics}
+
+流体静力学研究流体在惯性系中处于宏观静止平衡时的压强分布和受力规律。这里的“静止”是指流体没有宏观运动，且各物理量不随时间变化：
+\begin{equation}
+\boldsymbol v(t,\boldsymbol x)=0,\qquad
+\partial_t\rho=0,\qquad
+\partial_t s=0.
+\end{equation}
+因此流体元之间没有相对滑动，粘性应力为零；即使考虑粘性，静止流体中也只剩下各向同性的压强。
+
+\subsection{静止条件与平衡方程}
+
+理想流体的动量方程为
+\begin{equation}
+\rho\left(\partial_t\boldsymbol v
++\boldsymbol v\cdot\nabla\boldsymbol v\right)
+=-\nabla p+\rho\boldsymbol f,
+\end{equation}
+其中 \(\boldsymbol f\) 是作用在单位质量流体上的外力。代入 \(\boldsymbol v=0\) 和定常条件，得到流体静力学基本方程
+\begin{equation}
+\nabla p=\rho\boldsymbol f.
+\end{equation}
+它的含义是：在静止流体中，压强梯度必须恰好平衡单位体积上的外力。若外力有势，
+\begin{equation}
+\boldsymbol f=-\nabla\Phi,
+\end{equation}
+则平衡方程可以写成
+\begin{equation}
+\nabla p=-\rho\nabla\Phi.
+\end{equation}
+
+从应力张量的角度看，静止流体的柯西应力张量为
+\begin{equation}
+\sigma_{ij}=-p\,\delta_{ij}.
+\end{equation}
+负号表示压强沿法线方向向内作用；对角且各向同性则说明静止流体不能承受剪切应力。若对任意有限体积 \(V\) 写出受力平衡，
+\begin{equation}
+-\oint_{\partial V}p\,\hat{\boldsymbol n}\,dS
++\int_V\rho\boldsymbol f\,dV=0,
+\end{equation}
+利用高斯定理即可得到
+\begin{equation}
+\int_V\left(-\nabla p+\rho\boldsymbol f\right)dV=0.
+\end{equation}
+由于 \(V\) 任意，便回到微分形式的平衡方程。这个推导也说明，静力学方程本质上是流体元所受压力与外力之间的局域平衡。
+
+需要注意的是，式 \(\nabla p=\rho\boldsymbol f\) 只给出压强的梯度，并不能单独确定压强本身。要得到具体的 \(p(\boldsymbol x)\)，还必须知道密度分布、状态方程
+\begin{equation}
+p=p(\rho,s)
+\end{equation}
+以及边界上的压强条件。对于不可压缩流体，密度为常数；对于可压缩流体，密度会随压强变化，需要把状态方程与平衡方程联立求解。
+
+\subsection{均匀重力场中的压强分布}
+
+最常见的情形是均匀重力场。取 \(z\) 轴竖直向上，重力加速度为
+\begin{equation}
+\boldsymbol f=-g\hat{\boldsymbol z},
+\end{equation}
+于是静力学方程化为
+\begin{equation}
+\frac{dp}{dz}=-\rho g.
+\end{equation}
+这说明压强随高度增加而减小，或者说随深度增加而增大。
+
+若流体不可压缩，\(\rho=\text{const}\)，直接积分得到
+\begin{equation}
+p(z)=p_0+\rho g(h-z),
+\end{equation}
+其中 \(h\) 是自由表面高度，\(p_0\) 是自由表面处的压强。若用深度 \(d=h-z\) 表示，则
+\begin{equation}
+p=p_0+\rho gd.
+\end{equation}
+这就是常见的静水压强公式：压强随深度线性增加，且在同一深度处各点压强相等。
+
+若流体可压缩但满足正压状态方程 \(p=p(\rho)\)，则由
+\begin{equation}
+\frac{dp}{dz}=-\rho(p)g
+\end{equation}
+分离变量得到
+\begin{equation}
+\int\frac{dp}{\rho(p)}=-gz+\text{const}.
+\end{equation}
+只要给定 \(p(\rho)\)，就可以由这个积分求出 \(p(z)\)。
+
+一个重要的例子是等温理想气体。设气体满足
+\begin{equation}
+p=\rho RT,
+\end{equation}
+其中 \(R\) 是比气体常数，\(T\) 为常数。代入静力学方程得
+\begin{equation}
+\frac{dp}{dz}=-\frac{g}{RT}p,
+\end{equation}
+积分得到
+\begin{equation}
+p(z)=p_0\exp\left(-\frac{gz}{RT}\right).
+\end{equation}
+密度也按同样的指数规律衰减：
+\begin{equation}
+\rho(z)=\rho_0\exp\left(-\frac{gz}{RT}\right).
+\end{equation}
+定义压强衰减到 \(1/e\) 所需的高度为标高
+\begin{equation}
+H=\frac{RT}{g},
+\end{equation}
+则
+\begin{equation}
+p(z)=p_0e^{-z/H}.
+\end{equation}
+这解释了为什么大气压强随高度近似指数衰减；温度越高，标高越大，大气越不容易被压缩在底层。
+
+\subsection{Pascal 原理与液压机}
+
+在均匀重力场中，同种静止流体的压强只依赖于深度。因此，在同一水平面上，连通流体中各点的压强相等：
+\begin{equation}
+p_A=p_B\qquad(\text{同一水平面，同种静止流体}).
+\end{equation}
+这就是 Pascal 原理的静力学基础。更一般地说，若对封闭静止流体的一部分施加压强增量 \(\Delta p\)，则在忽略重力引起的微小差异时，这个压强增量会几乎不减弱地传递到流体各处：
+\begin{equation}
+p\longrightarrow p+\Delta p.
+\end{equation}
+
+液压机是 Pascal 原理的典型应用。设两个活塞的面积分别为 \(A_1,A_2\)，作用力分别为 \(F_1,F_2\)。由于压强相同，
+\begin{equation}
+\frac{F_1}{A_1}=\frac{F_2}{A_2},
+\end{equation}
+所以
+\begin{equation}
+\frac{F_2}{F_1}=\frac{A_2}{A_1}.
+\end{equation}
+面积大的活塞可以获得更大的力，但两个活塞移动的距离满足
+\begin{equation}
+F_1d_1=F_2d_2,
+\end{equation}
+即
+\begin{equation}
+\frac{d_2}{d_1}=\frac{A_1}{A_2}.
+\end{equation}
+液压机放大了力，却按相同比例减小了位移，能量仍然守恒。
+
+\subsection{Archimedes 原理与浮力}
+
+把物体浸入静止流体中，流体对物体表面的压力总和就是浮力。设物体占据体积 \(V\)，表面外法线为 \(\hat{\boldsymbol n}\)，则流体对物体的作用力为
+\begin{equation}
+\boldsymbol F_b=-\oint_{\partial V}p\,\hat{\boldsymbol n}\,dS.
+\end{equation}
+利用高斯定理，
+\begin{equation}
+\boldsymbol F_b=-\int_V\nabla p\,dV.
+\end{equation}
+在静止流体中 \(\nabla p=\rho_f\boldsymbol f\)，因此
+\begin{equation}
+\boldsymbol F_b=-\int_V\rho_f\boldsymbol f\,dV.
+\end{equation}
+对于均匀重力场 \(\boldsymbol f=-g\hat{\boldsymbol z}\)，若流体密度为常数，则
+\begin{equation}
+\boldsymbol F_b=\rho_f gV\hat{\boldsymbol z}.
+\end{equation}
+这正是 Archimedes 原理：浸在流体中的物体受到向上的浮力，其大小等于物体排开流体的重量。
+
+若物体部分浸没，只有排开流体的体积 \(V_{\rm disp}\) 产生浮力：
+\begin{equation}
+\boldsymbol F_b=\rho_f gV_{\rm disp}\hat{\boldsymbol z}.
+\end{equation}
+浮体平衡时，浮力与重力相等：
+\begin{equation}
+\rho_{\rm body}V_{\rm body}g
+=\rho_fV_{\rm disp}g,
+\end{equation}
+即
+\begin{equation}
+\frac{V_{\rm disp}}{V_{\rm body}}
+=\frac{\rho_{\rm body}}{\rho_f}.
+\end{equation}
+因此密度比决定了物体浸入流体中的体积比例。浮力的作用点称为浮心，它由排开流体的体积分布决定；浮体能否稳定平衡，还取决于浮心与重心之间的相对位置。一般情况下，重心低于浮心时平衡较稳定；更细致的稳定性分析需要引入稳心概念，这里不再展开。
+
+\subsection{分层流体与稳定性}
+
+实际流体常常不是均匀的，例如海水、大气和恒星内部都存在密度分层。设流体静止且密度只依赖于高度，
+\begin{equation}
+\rho=\rho(z),
+\end{equation}
+则静力学平衡仍为
+\begin{equation}
+\frac{dp}{dz}=-\rho(z)g.
+\end{equation}
+但并不是任意分层都能稳定存在。
+
+先考虑不可压缩流体。设想把一小团流体从高度 \(z\) 绝热地移到 \(z+\delta z\)。由于不可压缩，它的密度近似保持原来的 \(\rho(z)\)；而周围流体的密度为 \(\rho(z+\delta z)\)。若上方流体更轻，
+\begin{equation}
+\rho(z+\delta z)<\rho(z),
+\end{equation}
+即
+\begin{equation}
+\frac{d\rho}{dz}<0,
+\end{equation}
+则被抬升的流体团比周围更重，会受到向下的净浮力而返回原处，因此分层是稳定的。反之，若密度向上增大，\(d\rho/dz>0\)，上方的重流体压在轻流体之上，就会发生对流。这就是日常看到的“下重上轻”稳定分层。
+
+对于可压缩流体，判断稳定性时不能只看密度，因为流体团上升时会因压强降低而膨胀。更合适的判据是熵分层。对理想气体，在绝热位移下，若熵随高度增加，
+\begin{equation}
+\frac{ds}{dz}>0,
+\end{equation}
+则分层是稳定的；若熵随高度减小，则容易发生对流。这个判据就是最简单的 Schwarzschild 稳定性判据。它解释了为什么大气和恒星内部会出现对流区：当实际的温度梯度比绝热温度梯度更陡时，流体团继续上升会比周围更热、更轻，从而加速对流。
+
+\subsection{旋转流体静力学}
+
+若流体整体以角速度 \(\Omega\) 绕竖直轴作刚体旋转，则在随流体旋转的参考系中，流体相对静止，但每个流体元还受到离心惯性力。取柱坐标 \((r,\varphi,z)\)，有效单位质量力为
+\begin{equation}
+\boldsymbol f=-g\hat{\boldsymbol z}+\Omega^2r\,\hat{\boldsymbol r}.
+\end{equation}
+静力学平衡方程变为
+\begin{equation}
+\nabla p=\rho\left(-g\hat{\boldsymbol z}+\Omega^2r\,\hat{\boldsymbol r}\right).
+\end{equation}
+对常密度流体，分量方程为
+\begin{equation}
+\frac{\partial p}{\partial r}=\rho\Omega^2r,
+\qquad
+\frac{\partial p}{\partial z}=-\rho g.
+\end{equation}
+积分得到
+\begin{equation}
+p(r,z)=p_0-\rho gz+\frac12\rho\Omega^2r^2.
+\end{equation}
+自由表面是压强等于外界压强的等压面。取 \(p=p_{\rm atm}\)，得到
+\begin{equation}
+z=z_0+\frac{\Omega^2r^2}{2g}.
+\end{equation}
+因此旋转液体的自由表面是一个旋转抛物面：中心低、边缘高。转速越大、半径越大，液面升高越明显。离心分离、旋转水桶实验以及地球自转导致的赤道隆起，都是这一平衡的结果。
+
+\subsection{球对称引力场中的静力学平衡}
+
+对恒星或行星内部，引力不再是均匀的。若介质近似球对称，半径 \(r\) 处的引力加速度为
+\begin{equation}
+\boldsymbol f=-\frac{GM(r)}{r^2}\hat{\boldsymbol r},
+\end{equation}
+其中 \(M(r)\) 是半径 \(r\) 以内的总质量。静力学平衡给出
+\begin{equation}
+\frac{dp}{dr}=-\frac{\rho GM(r)}{r^2}.
+\end{equation}
+这就是球对称天体中的流体静力学平衡方程。它与质量守恒方程
+\begin{equation}
+\frac{dM}{dr}=4\pi r^2\rho
+\end{equation}
+以及状态方程一起，构成恒星结构模型的基础。虽然这已经进入天体物理的范畴，但其力学根源仍然是本节得到的压强梯度与引力之间的局域平衡。
 
 \section{能量与动量流}
 \label{sec:flux}
@@ -686,13 +1102,13 @@ Navi-Stokes equations
 \]
 其中 \(S_0\) 是理想流体的作用量，\(\mathcal R\) 是 Rayleigh 耗散函数。这样仍可从“作用量 + 耗散函数”出发得到粘性流体方程。
 
-下面以欧拉图像为主，并简述拉格朗日图像。
+下面以Euler图像为主，并简述Lagrange图像。
 
 ---
 
  1. 理想流体作用量回顾
 
-欧拉图像下，理想流体作用量取为
+Euler图像下，理想流体作用量取为
 \[
 S_0[\rho,\mathbf v,s,\phi,\theta]
 =
@@ -703,7 +1119,7 @@ S_0[\rho,\mathbf v,s,\phi,\theta]
 +\rho\theta\bigl(\partial_t s+\mathbf v\cdot\nabla s\bigr)
 \right].
 \]
-其中 \(\phi,\theta\) 是拉格朗日乘子，分别对应质量守恒和熵守恒。对 \(\mathbf v\) 变分可得到 Clebsch 表示，最终给出理想欧拉方程：
+其中 \(\phi,\theta\) 是Lagrange乘子，分别对应质量守恒和熵守恒。对 \(\mathbf v\) 变分可得到 Clebsch 表示，最终给出理想Euler方程：
 \[
 \rho\frac{D\mathbf v}{Dt}=-\nabla p,
 \qquad
@@ -807,9 +1223,9 @@ f_i^{\rm visc}=-\frac{\delta \mathcal R}{\delta v_i}=\partial_j\tau_{ij}.
 
 ---
 
- 4. 拉格朗日图像简述
+ 4. Lagrange图像简述
 
-拉格朗日图像中，理想作用量为
+Lagrange图像中，理想作用量为
 \[
 S_0=\int dt\,d^3a\,
 \rho_0(a)\left[\frac12\dot x^2-\varepsilon(\rho,s)\right],
@@ -824,14 +1240,14 @@ S_0=\int dt\,d^3a\,
 \[
 \partial_i v_j=\dot F_{jk}(F^{-1})_{ki},
 \]
-可得拉格朗日形式的粘性动量方程：
+可得Lagrange形式的粘性动量方程：
 \[
 \rho_0\ddot x_i
 =
 -\frac{\partial}{\partial a_j}\left[pJ(F^{-1})_{ji}\right]
 +\frac{\partial}{\partial a_j}\left[\tau_{ik}J(F^{-1})_{jk}\right].
 \]
-再利用 Piola 恒等式转换到欧拉图像，即得到与上面相同的 Navier–Stokes 方程。
+再利用 Piola 恒等式转换到Euler图像，即得到与上面相同的 Navier–Stokes 方程。
 
 ---
 
