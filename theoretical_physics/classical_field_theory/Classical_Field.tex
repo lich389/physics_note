@@ -91,7 +91,7 @@
 \section{Lagrange图像与作用量原理}
 \label{sec:lagrange_picture}
 
-拉格朗日（物质）图像把流体看成由连续标记的质点组成的系统。每个流体质点用参考坐标 \(a=(a_1,a_2,a_3)\) 标记；这里的 \(a\) 不是实验室中的空间坐标，而是用来区分不同流体质点的物质标签。随着时间演化，标记为 \(a\) 的质点在时刻 \(t\) 到达空间位置
+Lagrange（物质）图像把流体看成由连续标记的质点组成的系统。每个流体质点用参考坐标 \(a=(a_1,a_2,a_3)\) 标记；这里的 \(a\) 不是实验室中的空间坐标，而是用来区分不同流体质点的物质标签。随着时间演化，标记为 \(a\) 的质点在时刻 \(t\) 到达空间位置
 \begin{equation}
 x=x(t,a),\qquad \dot x=\left.\frac{\partial x}{\partial t}\right|_a=v(t,a).
 \end{equation}
@@ -130,7 +130,7 @@ p=\rho^2\left(\frac{\partial \varepsilon}{\partial \rho}\right)_s.
 \end{equation}
 这两个关系将内能函数与温度、压强联系起来；下面将会看到，压强正是内能对体积变化的响应。
 
-\subsection{拉格朗日图像下的流体作用量}
+% \subsection{拉格朗日图像下的流体作用量}
 
 对于由许多质点组成的力学系统，作用量通常写成“动能减势能”。在连续介质中，我们把对离散质点的求和替换为对质量元的积分：动能密度为 \(\rho_0\dot x^2/2\)，而内能 \(\varepsilon\) 扮演局域相互作用势能的角色。取作用量为“动能减内能”：
 \begin{equation}
@@ -148,7 +148,7 @@ S=\int dt\int d^3x\;\rho\left[\frac12 v^2-\varepsilon(\rho,s)\right].
 
 变分时固定时间端点 \(\delta x(t_1,a)=\delta x(t_2,a)=0\)；空间边界上取周期性边界条件或固定边界条件，保证对空间坐标分部积分时边界项消失。由于作用量只依赖于轨迹及其一阶导数，所求运动方程将是关于 \(x(t,a)\) 的二阶偏微分方程。
 
-\subsection{对轨迹变分}
+% \subsection{对轨迹变分}
 
 为简化记号，令
 \begin{equation}
@@ -248,7 +248,7 @@ p\,J\,(F^{-1})_{ji}.
 \end{equation}
 注意这里对 \(a_j\) 的导数来自 \(L\) 对形变梯度 \(F_{ij}=\partial x_i/\partial a_j\) 的依赖，而不是对 \(x_i\) 的显式依赖；在拉格朗日图像中 \(L\) 不显含 \(x_i\)，只通过 \(F_{ij}\) 和 \(\dot x_i\) 依赖轨迹。
 
-\subsection{化为欧拉方程}
+% \subsection{化为欧拉方程}
 
 要把拉格朗日形式的方程化为通常的欧拉方程，需要把对物质标签 \(a\) 的散度改写为对空间坐标 \(x\) 的散度。为此使用 Piola 恒等式
 \begin{equation}
@@ -372,9 +372,9 @@ dh=d\varepsilon+d\left(\frac{p}{\rho}\right)
 =T\,ds+\frac{1}{\rho}dp.
 \end{equation}
 
-\subsection{欧拉图像下的作用量}
+% \subsection{欧拉图像下的作用量}
 
-欧拉图像中的作用量仍然取“动能密度减内能密度”，但要把连续性方程与熵的对流方程作为约束乘上拉格朗日乘子加入：
+Euler图像中的作用量仍然取“动能密度减内能密度”，但要把连续性方程与熵的对流方程作为约束乘上拉格朗日乘子加入：
 \begin{equation}
 \boxed{
 S[\rho,\boldsymbol v,s,\phi,\theta]
@@ -399,7 +399,7 @@ S[\rho,\boldsymbol v,s,\phi,\theta]
 \end{itemize}
 变分时固定初末时刻，并在空间边界取周期性边界条件或固定边界条件，使分部积分产生的边界项消失。下面把 \(\rho,\boldsymbol v,s,\phi,\theta\) 看作独立变分变量，依次对它们变分。
 
-\subsection{变分与 Clebsch 表示}
+% \subsection{变分与 Clebsch 表示}
 
 \paragraph{对 \(\phi\) 变分。}
 作用量中只有第二项含 \(\phi\)，因此 \(\delta S/\delta\phi=0\) 直接给出质量守恒约束：
@@ -554,7 +554,7 @@ D_t\theta=-T.
 \end{equation}
 这可以理解为单位质量熵伴随的共轭变量 \(\theta\) 沿着流体质点按温度负值演化。
 
-\subsection{推出动量方程}
+% \subsection{推出动量方程}
 
 现在利用 Clebsch 表示
 \begin{equation}
