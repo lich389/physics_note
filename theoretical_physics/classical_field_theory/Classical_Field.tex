@@ -88,81 +88,101 @@
 从数学上看，我们可以把宏观的物体分割为一系列无穷小的体积元考虑其局部微观的力学性质，但是这些无穷小的体积元测度又同时相对于原子分子而言是极大的，这每个体积元都包含了趋近于无穷多的原子分子，因此其又体现了宏观的热力学性质。这样的“相对于宏观而言为无穷小，相对于微观而言又无穷大”的尺度通常也称之为介观尺度。
 
 
-质量守恒
-
-连续性方程
-\section{Lagrange图像与流线法}
+\section{Lagrange图像与作用量原理}
 \label{sec:lagrange_picture}
-从拉格朗日（物质）图像出发，把流体看成连续标记的质点系。设流体元用拉格朗日坐标 \(a\) 标记，其空间位置为  
-\[
+
+拉格朗日（物质）图像把流体看成由连续标记的质点组成的系统。每个流体质点用参考坐标 \(a=(a_1,a_2,a_3)\) 标记；这里的 \(a\) 不是实验室中的空间坐标，而是用来区分不同流体质点的物质标签。随着时间演化，标记为 \(a\) 的质点在时刻 \(t\) 到达空间位置
+\begin{equation}
 x=x(t,a),\qquad \dot x=\left.\frac{\partial x}{\partial t}\right|_a=v(t,a).
-\]
-初始质量密度为 \(\rho_0(a)\)，初始熵为 \(s_0(a)\)。定义形变梯度与雅可比行列式
-\[
-F_{ij}=\frac{\partial x_i}{\partial a_j},\qquad J=\det F.
-\]
-质量守恒给出
-\[
+\end{equation}
+因此 \(\dot x\) 是对固定标签 \(a\) 求时间偏导得到的速度，也就是跟随同一流体质点运动时观察到的速度。
+
+设初始时刻的密度和单位质量熵分别为 \(\rho_0(a)\) 和 \(s_0(a)\)。从物质坐标到当前空间坐标的局部形变由形变梯度描述：
+\begin{equation}
+F_{ij}=\frac{\partial x_i}{\partial a_j},\qquad J=\det F>0.
+\end{equation}
+其中 \(J\) 是局部体积元的伸缩比例：初始体积元 \(d^3a\) 在时刻 \(t\) 变为体积元
+\begin{equation}
+d^3x=J\,d^3a.
+\end{equation}
+对同一流体元，其质量在运动中保持不变。初始时它的质量为 \(\rho_0\,d^3a\)，当前时刻质量为 \(\rho\,d^3x=\rho J\,d^3a\)，故
+\begin{equation}
 \rho_0\,d^3a=\rho\,d^3x=\rho J\,d^3a,
-\]
-故
-\[
+\end{equation}
+从而质量守恒自动给出
+\begin{equation}
 \rho=\frac{\rho_0}{J}.
-\]
-单位质量内能记为 \(\varepsilon(\rho,s)\)，熵随流体元守恒：
-\[
-s(t,x)=s_0(a).
-\]
-热力学关系为
-\[
+\end{equation}
+这说明在拉格朗日图像中，密度不是独立变量，而是由轨迹的雅可比行列式决定的。流体元之间不发生热传导，且理想流体没有粘性耗散，因此每个流体元的熵在运动过程中保持不变：
+\begin{equation}
+s(t,x(t,a))=s_0(a).
+\end{equation}
+
+用单位质量内能 \(\varepsilon(\rho,s)\) 描述流体的热力学状态。理想流体的热力学第一定律可以写为
+\begin{equation}
 d\varepsilon=T\,ds+\frac{p}{\rho^2}\,d\rho,
-\]
-因此在等熵变分下
-\[
-\left(\frac{\partial \varepsilon}{\partial \rho}\right)_s=\frac{p}{\rho^2}.
-\]
+\end{equation}
+其中 \(T\) 是温度，\(p\) 是压强。第二项来自压强做功：比体积为 \(1/\rho\)，其微分为 \(d(1/\rho)=-d\rho/\rho^2\)，所以 \(T\,ds-p\,d(1/\rho)=T\,ds+p\,d\rho/\rho^2\)。由此得到
+\begin{equation}
+T=\left(\frac{\partial \varepsilon}{\partial s}\right)_\rho,
+\qquad
+p=\rho^2\left(\frac{\partial \varepsilon}{\partial \rho}\right)_s.
+\end{equation}
+这两个关系将内能函数与温度、压强联系起来；下面将会看到，压强正是内能对体积变化的响应。
 
-1. 拉格朗日图像下的流体作用量
+\subsection{拉格朗日图像下的流体作用量}
 
-取作用量为“动能减内能”：
-\[
+对于由许多质点组成的力学系统，作用量通常写成“动能减势能”。在连续介质中，我们把对离散质点的求和替换为对质量元的积分：动能密度为 \(\rho_0\dot x^2/2\)，而内能 \(\varepsilon\) 扮演局域相互作用势能的角色。取作用量为“动能减内能”：
+\begin{equation}
 S[x]=\int dt\int d^3a\;\rho_0(a)\left[\frac12 \dot x^2-\varepsilon(\rho,s)\right],
-\]
+\end{equation}
 其中
-\[
+\begin{equation}
 \rho=\frac{\rho_0}{J},\qquad s=s_0(a).
-\]
-等价地，由于 \(\rho_0 d^3a=\rho d^3x\)，也可写成
-\[
+\end{equation}
+这里积分的测度是初始质量密度 \(\rho_0(a)d^3a\)，因为每个质量元的质量在运动中守恒。利用 \(\rho_0 d^3a=\rho d^3x\)，也可以把同一作用量写成欧拉空间中的形式
+\begin{equation}
 S=\int dt\int d^3x\;\rho\left[\frac12 v^2-\varepsilon(\rho,s)\right].
-\]
-但在拉格朗日图像中，质量守恒已自动包含在 \(\rho=\rho_0/J\) 中，因此只需对轨迹 \(x(t,a)\) 变分。
+\end{equation}
+不过在拉格朗日图像中，流体质点的轨迹 \(x(t,a)\) 才是基本场，\(\rho\) 和 \(s\) 都由轨迹确定；质量守恒已经包含在 \(\rho=\rho_0/J\) 中，因此只需对 \(x(t,a)\) 变分。
 
-2. 对轨迹变分
+变分时固定时间端点 \(\delta x(t_1,a)=\delta x(t_2,a)=0\)；空间边界上取周期性边界条件或固定边界条件，保证对空间坐标分部积分时边界项消失。由于作用量只依赖于轨迹及其一阶导数，所求运动方程将是关于 \(x(t,a)\) 的二阶偏微分方程。
 
-令
-\[
+\subsection{对轨迹变分}
+
+为简化记号，令
+\begin{equation}
 L=\rho_0\left[\frac12 \dot x^2-\varepsilon(\rho,s)\right].
-\]
-变分 \(x\to x+\delta x\)。由于
-\[
-J=\det\left(\frac{\partial x}{\partial a}\right),
-\]
-有
-\[
-\delta J=J\,(F^{-1})_{ji}\,\frac{\partial \delta x_i}{\partial a_j},
-\]
+\end{equation}
+考虑变分 \(x_i\to x_i+\delta x_i\)。形变梯度的变分为
+\begin{equation}
+\delta F_{ij}=\frac{\partial \delta x_i}{\partial a_j}.
+\end{equation}
+由行列式对矩阵元的求导公式（Jacobi 公式）
+\begin{equation}
+\delta J=J\,(F^{-1})_{ji}\,\delta F_{ij}
+=J\,(F^{-1})_{ji}\,\frac{\partial \delta x_i}{\partial a_j},
+\end{equation}
 其中
-\[
-(F^{-1})_{ji}=\frac{\partial a_j}{\partial x_i}.
-\]
-又
-\[
-\rho=\frac{\rho_0}{J}\implies 
-\delta \rho=-\frac{\rho}{J}\delta J.
-\]
-内能项对 \(J\) 的导数为
-\[
+\begin{equation}
+(F^{-1})_{ji}=\frac{\partial a_j}{\partial x_i}
+\end{equation}
+是形变梯度的逆矩阵分量。这里 \(J\) 的变分来自轨迹的局部伸缩：当 \(\partial \delta x_i/\partial a_j\) 不为零时，局部体积元发生压缩或膨胀。
+
+由 \(\rho=\rho_0/J\)，密度的变分为
+\begin{equation}
+\delta \rho=-\frac{\rho_0}{J^2}\delta J
+=-\frac{\rho}{J}\delta J.
+\end{equation}
+内能项的变分因此为
+\begin{equation}
+\delta\left[-\rho_0\varepsilon(\rho,s)\right]
+=-\rho_0\left(\frac{\partial\varepsilon}{\partial\rho}\right)_s\delta\rho
+=\rho^2\left(\frac{\partial\varepsilon}{\partial\rho}\right)_s\delta J
+=p\,\delta J.
+\end{equation}
+等价地，
+\begin{equation}
 \frac{\partial}{\partial J}\left[-\rho_0\varepsilon(\rho,s)\right]
 =
 -\rho_0\left(\frac{\partial \varepsilon}{\partial \rho}\right)_s
@@ -170,87 +190,145 @@ J=\det\left(\frac{\partial x}{\partial a}\right),
 =
 \rho^2\left(\frac{\partial \varepsilon}{\partial \rho}\right)_s
 =p.
-\]
-因此
-\[
-\frac{\partial L}{\partial F_{ij}}
-=
-p\,J\,(F^{-1})_{ji}.
-\]
-拉格朗日方程为
-\[
-\frac{d}{dt}\frac{\partial L}{\partial \dot x_i}
-+
-\frac{\partial}{\partial a_j}
-\frac{\partial L}{\partial F_{ij}}
-=0,
-\]
-即
-\[
+\end{equation}
+这一步说明了压强的来源：内能随体积压缩而变化，其对体积变化的导数就是压强。
+
+动能项的变分为
+\begin{equation}
+\delta\left(\frac12\rho_0\dot x^2\right)
+=\rho_0\dot x_i\,\delta\dot x_i
+=\rho_0\dot x_i\frac{d}{dt}\delta x_i.
+\end{equation}
+对时间分部积分并利用端点处 \(\delta x_i=0\)，得到
+\begin{equation}
+\delta\int dt\,\frac12\rho_0\dot x^2
+=-\int dt\,\rho_0\ddot x_i\,\delta x_i.
+\end{equation}
+内能项的变分为
+\begin{equation}
+\delta\int dt\,(-\rho_0\varepsilon)
+=\int dt\,p\,\delta J
+=\int dt\,p\,J\,(F^{-1})_{ji}\frac{\partial \delta x_i}{\partial a_j}.
+\end{equation}
+再对 \(a_j\) 分部积分，并利用空间边界上 \(\delta x_i=0\)，得到
+\begin{equation}
+\delta\int dt\,(-\rho_0\varepsilon)
+=-\int dt\,\frac{\partial}{\partial a_j}
+\left[p\,J\,(F^{-1})_{ji}\right]\delta x_i.
+\end{equation}
+把所有项合并，变分原理 \(\delta S=0\) 给出
+\begin{equation}
+\int dt\,d^3a\left\{
+-\rho_0\ddot x_i
+-\frac{\partial}{\partial a_j}\left[p\,J\,(F^{-1})_{ji}\right]
+\right\}\delta x_i=0.
+\end{equation}
+由于 \(\delta x_i\) 在内部区域任意，括号中的系数必须为零，于是
+\begin{equation}
 \rho_0 \ddot x_i
 =
 -\frac{\partial}{\partial a_j}
 \left[
 p\,J\,(F^{-1})_{ji}
 \right].
-\]
-这就是拉格朗日形式的动量方程。
+\end{equation}
+这正是拉格朗日形式的动量方程。它也可以写成标准欧拉--拉格朗日方程的形式：
+\begin{equation}
+\frac{d}{dt}\frac{\partial L}{\partial \dot x_i}
++
+\frac{\partial}{\partial a_j}
+\frac{\partial L}{\partial F_{ij}}
+=0,
+\end{equation}
+因为
+\begin{equation}
+\frac{\partial L}{\partial F_{ij}}
+=
+p\,J\,(F^{-1})_{ji}.
+\end{equation}
+注意这里对 \(a_j\) 的导数来自 \(L\) 对形变梯度 \(F_{ij}=\partial x_i/\partial a_j\) 的依赖，而不是对 \(x_i\) 的显式依赖；在拉格朗日图像中 \(L\) 不显含 \(x_i\)，只通过 \(F_{ij}\) 和 \(\dot x_i\) 依赖轨迹。
 
-3. 化为欧拉方程
+\subsection{化为欧拉方程}
 
-利用 Piola 恒等式
-\[
-\frac{\partial}{\partial a_j}\left[J\,(F^{-1})_{ji}\right]=0,
-\]
-有
-\[
+要把拉格朗日形式的方程化为通常的欧拉方程，需要把对物质标签 \(a\) 的散度改写为对空间坐标 \(x\) 的散度。为此使用 Piola 恒等式
+\begin{equation}
+\frac{\partial}{\partial a_j}\left[J\,(F^{-1})_{ji}\right]=0.
+\end{equation}
+这个恒等式可以由行列式对矩阵元的导数公式直接验证，其本质是混合偏导数可交换以及行列式的反对称性；它保证了形变后的面积元在物质坐标下的散度为零。
+
+利用 Piola 恒等式和乘积法则，有
+\begin{equation}
 \frac{\partial}{\partial a_j}
 \left[
 p\,J\,(F^{-1})_{ji}
 \right]
 =
 J\,(F^{-1})_{ji}
+\frac{\partial p}{\partial a_j}.
+\end{equation}
+又由链式法则
+\begin{equation}
 \frac{\partial p}{\partial a_j}
+=\frac{\partial x_k}{\partial a_j}\frac{\partial p}{\partial x_k}
+=F_{kj}\frac{\partial p}{\partial x_k},
+\end{equation}
+而
+\begin{equation}
+J\,(F^{-1})_{ji}F_{kj}
+=J\,\delta_{ki},
+\end{equation}
+所以
+\begin{equation}
+\frac{\partial}{\partial a_j}
+\left[
+p\,J\,(F^{-1})_{ji}
+\right]
 =
 J\,\frac{\partial p}{\partial x_i}.
-\]
-因此
-\[
+\end{equation}
+代入拉格朗日动量方程可得
+\begin{equation}
 \rho_0 \ddot x_i=-J\frac{\partial p}{\partial x_i}.
-\]
-但
-\[
-\rho_0=\rho J,\qquad \ddot x_i=\frac{Dv_i}{Dt},
-\]
-所以
-\[
+\end{equation}
+另一方面，质量守恒给出
+\begin{equation}
+\rho_0=\rho J.
+\end{equation}
+同时，固定物质标签 \(a\) 的时间导数就是随流体运动的物质导数：若 \(v(t,x)=\dot x(t,a)\)，则
+\begin{equation}
+\ddot x_i=\left.\frac{\partial v_i}{\partial t}\right|_a
+=\frac{\partial v_i}{\partial t}+v_j\frac{\partial v_i}{\partial x_j}
+\equiv \frac{Dv_i}{Dt}.
+\end{equation}
+因此
+\begin{equation}
 \rho\frac{Dv_i}{Dt}=-\frac{\partial p}{\partial x_i},
-\]
-即矢量形式
-\[
+\end{equation}
+写成矢量形式即
+\begin{equation}
 \rho\frac{D\boldsymbol v}{Dt}=-\nabla p,
 \qquad
 \frac{D}{Dt}=\frac{\partial}{\partial t}+\boldsymbol v\cdot\nabla.
-\]
+\end{equation}
 
-质量守恒在欧拉图像中为
-\[
+除了动量方程，拉格朗日图像中的质量守恒和熵守恒在欧拉图像中分别表现为连续性方程与熵的对流方程。由质量元守恒可以得到
+\begin{equation}
 \frac{\partial \rho}{\partial t}+\nabla\cdot(\rho\boldsymbol v)=0.
-\]
-熵守恒为
-\[
+\end{equation}
+熵随流体元守恒给出
+\begin{equation}
 \frac{Ds}{Dt}=0,
 \qquad
 \frac{\partial s}{\partial t}+\boldsymbol v\cdot\nabla s=0.
-\]
-状态方程为
-\[
-p=p(\rho,s).
-\]
-若流体正压，则 \(p=p(\rho)\)。
+\end{equation}
+再加上状态方程
+\begin{equation}
+p=p(\rho,s),
+\end{equation}
+就得到完整的理想流体方程组。若流体正压，则 \(p=p(\rho)\)，状态方程不再显含熵。
 
 于是得到无粘、无热传导的理想流体方程组：
-\[
+\begin{equation}
 \boxed{
 \begin{aligned}
 &\frac{\partial \rho}{\partial t}+\nabla\cdot(\rho\boldsymbol v)=0,\\[2mm]
@@ -259,28 +337,45 @@ p=p(\rho,s).
 &\frac{\partial s}{\partial t}+\boldsymbol v\cdot\nabla s=0,\\[2mm]
 &p=p(\rho,s).
 \end{aligned}}
-\]
+\end{equation}
 正压情形下最后只需 \(p=p(\rho)\)。这就是从拉格朗日图像构造流体作用量并变分得到的理想流体欧拉方程。
 
 \section{Euler图像与流速场}
 \label{sec:euler_eq}
-欧拉图像中，基本场是 \((\rho,\boldsymbol v,s)\)，但质量守恒和熵守恒不再像拉格朗日图像那样自动包含在坐标中，因此要用拉格朗日乘子作为约束引入。设
-\[
-D_t=\partial_t+\boldsymbol v\cdot\nabla,\qquad 
+欧拉图像直接以空间点 \(x\) 和时间 \(t\) 为自变量，基本场取为密度、速度和熵
+\begin{equation}
+\rho=\rho(t,\boldsymbol x),\qquad
+\boldsymbol v=\boldsymbol v(t,\boldsymbol x),\qquad
+s=s(t,\boldsymbol x).
+\end{equation}
+与拉格朗日图像不同，质量守恒和熵守恒不再自动包含在坐标 \(x(t,a)\) 中，因此必须在变分原理中把它们作为约束引入。引入拉格朗日乘子 \(\phi(t,\boldsymbol x)\) 和 \(\theta(t,\boldsymbol x)\)，分别用来强制质量守恒和熵守恒；它们本身不是新的物理场，只是实现约束的辅助变量。
+
+记物质导数为
+\begin{equation}
+D_t=\partial_t+\boldsymbol v\cdot\nabla,
+\end{equation}
+它表示跟随流体元运动时物理量的变化率。单位质量内能的热力学关系仍为
+\begin{equation}
 d\varepsilon=T\,ds+\frac{p}{\rho^2}\,d\rho,
-\]
+\end{equation}
 于是
-\[
+\begin{equation}
 T=\left(\frac{\partial\varepsilon}{\partial s}\right)_\rho,\qquad
 p=\rho^2\left(\frac{\partial\varepsilon}{\partial\rho}\right)_s,
 \qquad
 h=\varepsilon+\frac{p}{\rho}.
-\]
+\end{equation}
+这里 \(h\) 是单位质量焓；由定义可得其微分为
+\begin{equation}
+dh=d\varepsilon+d\left(\frac{p}{\rho}\right)
+=T\,ds+\frac{p}{\rho^2}d\rho+\frac{dp}{\rho}-\frac{p}{\rho^2}d\rho
+=T\,ds+\frac{1}{\rho}dp.
+\end{equation}
 
- 1. 欧拉图像下的作用量
+\subsection{欧拉图像下的作用量}
 
-取动能密度减内能密度，并加入质量守恒与熵守恒（绝热条件）约束：
-\[
+欧拉图像中的作用量仍然取“动能密度减内能密度”，但要把连续性方程与熵的对流方程作为约束乘上拉格朗日乘子加入：
+\begin{equation}
 \boxed{
 S[\rho,\boldsymbol v,s,\phi,\theta]
 =
@@ -291,119 +386,261 @@ S[\rho,\boldsymbol v,s,\phi,\theta]
 +\rho\theta\bigl(\partial_t s+\boldsymbol v\cdot\nabla s\bigr)
 \right].
 }
-\]
-其中 \(\phi(t,\boldsymbol x)\)、\(\theta(t,\boldsymbol x)\) 是拉格朗日乘子。假设边界项可忽略。
+\end{equation}
+逐项说明其含义：
+\begin{itemize}
+\item 第一项 \(\rho(\frac12|\boldsymbol v|^2-\varepsilon)\) 是流体的拉格朗日密度，即动能密度减内能密度；
+\item 第二项中的 \(\phi(\partial_t\rho+\nabla\cdot(\rho\boldsymbol v))\) 是质量守恒约束，乘子为 \(\phi\)；
+\item 第三项中的 \(\rho\theta D_t s\) 是熵守恒约束。因为
+\begin{equation}
+\rho D_t s=\partial_t(\rho s)+\nabla\cdot(\rho s\boldsymbol v)
+\end{equation}
+在质量守恒成立时成立，所以它等价于对熵密度守恒的约束，乘子为 \(\theta\)。
+\end{itemize}
+变分时固定初末时刻，并在空间边界取周期性边界条件或固定边界条件，使分部积分产生的边界项消失。下面把 \(\rho,\boldsymbol v,s,\phi,\theta\) 看作独立变分变量，依次对它们变分。
 
- 2. 变分
+\subsection{变分与 Clebsch 表示}
 
- 对 \(\phi\) 变分
-得到质量守恒：
-\[
+\paragraph{对 \(\phi\) 变分。}
+作用量中只有第二项含 \(\phi\)，因此 \(\delta S/\delta\phi=0\) 直接给出质量守恒约束：
+\begin{equation}
 \partial_t\rho+\nabla\cdot(\rho\boldsymbol v)=0.
-\]
+\end{equation}
 
- 对 \(\theta\) 变分
-得到熵守恒：
-\[
+\paragraph{对 \(\theta\) 变分。}
+作用量中只有第三项含 \(\theta\)，因此 \(\delta S/\delta\theta=0\) 给出熵守恒约束：
+\begin{equation}
 \partial_t s+\boldsymbol v\cdot\nabla s=0,
 \qquad D_t s=0.
-\]
+\end{equation}
+这说明熵沿着流体元的轨迹保持不变，是绝热、无耗散假设的直接体现。
 
- 对 \(\boldsymbol v\) 变分
-作用量中与 \(\boldsymbol v\) 有关的部分为
-\[
+\paragraph{对 \(\boldsymbol v\) 变分。}
+保持 \(\rho,s,\phi,\theta\) 不变，作用量中与 \(\boldsymbol v\) 有关的部分为
+\begin{equation}
 \rho\frac12|\boldsymbol v|^2
 +\phi\nabla\cdot(\rho\boldsymbol v)
 +\rho\theta\,\boldsymbol v\cdot\nabla s.
-\]
-分部积分后令变分为零：
-\[
-\rho\boldsymbol v-\rho\nabla\phi+\rho\theta\nabla s=0,
-\]
-故
-\[
+\end{equation}
+其变分为
+\begin{equation}
+\delta S_{\boldsymbol v}
+=\int dt\,d^3x\,
+\left[
+\rho\boldsymbol v\cdot\delta\boldsymbol v
++\phi\,\nabla\cdot(\rho\delta\boldsymbol v)
++\rho\theta\,\delta\boldsymbol v\cdot\nabla s
+\right].
+\end{equation}
+对第二项使用分部积分
+\begin{equation}
+\int \phi\,\nabla\cdot(\rho\delta\boldsymbol v)\,d^3x
+=-\int \rho(\nabla\phi)\cdot\delta\boldsymbol v\,d^3x,
+\end{equation}
+边界项因边界条件而消失。代回并整理得到
+\begin{equation}
+\delta S_{\boldsymbol v}
+=\int dt\,d^3x\,
+\rho\left[
+\boldsymbol v-\nabla\phi+\theta\nabla s
+\right]\cdot\delta\boldsymbol v.
+\end{equation}
+由于 \(\rho>0\)，且 \(\delta\boldsymbol v\) 任意，故
+\begin{equation}
 \boldsymbol v=\nabla\phi-\theta\nabla s.
-\]
-这是 Clebsch 型表示。
+\end{equation}
+这就是流体速度的 Clebsch 表示。它表明速度场由两个标量势 \(\phi,\theta\) 和熵 \(s\) 表示；当 \(s\) 均匀或 \(\theta=0\) 时，\(\boldsymbol v=\nabla\phi\) 为无旋流动。
 
- 对 \(\rho\) 变分
-利用
-\[
-\delta(\rho\varepsilon)=\bigl(\varepsilon+\rho\varepsilon_\rho\bigr)\delta\rho,
+\paragraph{对 \(\rho\) 变分。}
+保持 \(\boldsymbol v,s,\phi,\theta\) 不变，逐一考察作用量各项对 \(\rho\) 的变分。
+
+第一项 \(\rho(\frac12|\boldsymbol v|^2-\varepsilon)\) 的变分为
+\begin{equation}
+\delta\left[\rho\left(\frac12|\boldsymbol v|^2-\varepsilon\right)\right]
+=
+\left[
+\frac12|\boldsymbol v|^2-\varepsilon-\rho
+\left(\frac{\partial\varepsilon}{\partial\rho}\right)_s
+\right]\delta\rho
+=
+\left[\frac12|\boldsymbol v|^2-h\right]\delta\rho,
+\end{equation}
+其中利用了
+\begin{equation}
+\varepsilon_\rho\equiv
+\left(\frac{\partial\varepsilon}{\partial\rho}\right)_s
+=\frac{p}{\rho^2},
 \qquad
-\varepsilon_\rho=\frac{p}{\rho^2},
-\]
-得到
-\[
-D_t\phi=\frac12|\boldsymbol v|^2-\varepsilon-\rho\varepsilon_\rho
-=\frac12|\boldsymbol v|^2-h.
-\]
+h=\varepsilon+\rho\varepsilon_\rho.
+\end{equation}
+第二项中的 \(\phi\) 约束含有 \(\rho\)，其变分为
+\begin{equation}
+\delta_\rho\int dt\,d^3x\,\phi
+\bigl(\partial_t\rho+\nabla\cdot(\rho\boldsymbol v)\bigr)
+=
+\int dt\,d^3x\,\phi\left(\partial_t\delta\rho
++\boldsymbol v\cdot\nabla\delta\rho\right).
+\end{equation}
+对时间和空间分部积分（利用边界项消失）得到
+\begin{equation}
+\delta_\rho\int dt\,d^3x\,\phi
+\bigl(\partial_t\rho+\nabla\cdot(\rho\boldsymbol v)\bigr)
+=
+-\int dt\,d^3x\,
+\left(\partial_t\phi+\boldsymbol v\cdot\nabla\phi\right)\delta\rho
+=
+-\int dt\,d^3x\,(D_t\phi)\,\delta\rho.
+\end{equation}
+第三项 \(\rho\theta D_t s\) 中显式含有 \(\rho\)，故其变分贡献为
+\begin{equation}
+\delta_\rho\int dt\,d^3x\,\rho\theta D_t s
+=
+\int dt\,d^3x\,\theta D_t s\,\delta\rho.
+\end{equation}
+把三部分合并，变分 \(\delta S/\delta\rho=0\) 给出
+\begin{equation}
+\frac12|\boldsymbol v|^2-h-D_t\phi+\theta D_t s=0,
+\end{equation}
+即
+\begin{equation}
+D_t\phi=\frac12|\boldsymbol v|^2-h+\theta D_t s.
+\end{equation}
+注意这里不能事先丢掉 \(\theta D_t s\)：变分时各个场应视为独立变量，直到使用其他变分方程后才能把约束代入。由前面 \(\theta\) 的变分已经得到 \(D_t s=0\)，于是上式化为
+\begin{equation}
+D_t\phi=\frac12|\boldsymbol v|^2-h.
+\end{equation}
 
- 对 \(s\) 变分
-由
-\[
-\varepsilon_s=T,
-\]
-可得
-\[
+\paragraph{对 \(s\) 变分。}
+作用量中含 \(s\) 的部分为 \(-\rho\varepsilon(\rho,s)\) 和熵约束项 \(\rho\theta D_t s\)。利用
+\begin{equation}
+\varepsilon_s=\left(\frac{\partial\varepsilon}{\partial s}\right)_\rho=T,
+\end{equation}
+第一部分的变分为
+\begin{equation}
+\delta\int dt\,d^3x\,(-\rho\varepsilon)
+=-\int dt\,d^3x\,\rho T\,\delta s.
+\end{equation}
+第二部分的变分为
+\begin{equation}
+\delta\int dt\,d^3x\,\rho\theta
+\left(\partial_t s+\boldsymbol v\cdot\nabla s\right)
+=
+\int dt\,d^3x\,\rho\theta
+\left(\partial_t\delta s+\boldsymbol v\cdot\nabla\delta s\right).
+\end{equation}
+对时间和空间分部积分得
+\begin{equation}
+\delta\int dt\,d^3x\,\rho\theta D_t s
+=
+-\int dt\,d^3x\,
+\left[\partial_t(\rho\theta)
++\nabla\cdot(\rho\theta\boldsymbol v)\right]\delta s.
+\end{equation}
+令总变分为零，得到
+\begin{equation}
 \partial_t(\rho\theta)+\nabla\cdot(\rho\theta\boldsymbol v)=-\rho T.
-\]
-利用质量守恒，左边化为
-\[
+\end{equation}
+利用质量守恒，可以把左边写成
+\begin{equation}
 \partial_t(\rho\theta)+\nabla\cdot(\rho\theta\boldsymbol v)
-=\rho D_t\theta,
-\]
-所以
-\[
+=
+\theta\bigl[\partial_t\rho+\nabla\cdot(\rho\boldsymbol v)\bigr]
++\rho\left(\partial_t\theta+\boldsymbol v\cdot\nabla\theta\right)
+=\rho D_t\theta.
+\end{equation}
+因此
+\begin{equation}
 D_t\theta=-T.
-\]
+\end{equation}
+这可以理解为单位质量熵伴随的共轭变量 \(\theta\) 沿着流体质点按温度负值演化。
 
-3. 推出动量方程
+\subsection{推出动量方程}
 
-由
-\[
-\boldsymbol v=\nabla\phi-\theta\nabla s,
-\]
-取物质导数。利用 \(D_t s=0\)、\(D_t\phi=\frac12|\boldsymbol v|^2-h\)、\(D_t\theta=-T\)，以及
-\[
-D_t\nabla f=\nabla(D_t f)-(\nabla\boldsymbol v)^T\nabla f,
-\]
-可得
-\[
+现在利用 Clebsch 表示
+\begin{equation}
+\boldsymbol v=\nabla\phi-\theta\nabla s
+\end{equation}
+推出动量方程。先约定梯度矩阵的指标记号
+\begin{equation}
+(\nabla\boldsymbol v)_{ij}=\frac{\partial v_i}{\partial x_j}.
+\end{equation}
+对任意标量 \(f\)，有
+\begin{equation}
+\partial_i D_t f
+=\partial_i\left(\partial_t f+v_j\partial_j f\right)
+=\partial_t\partial_i f
++v_j\partial_j\partial_i f
++(\partial_i v_j)\partial_j f.
+\end{equation}
+交换 \(\partial_i\) 与物质导数中的对流项可得
+\begin{equation}
+D_t\partial_i f
+=\partial_i D_t f-(\partial_i v_j)\partial_j f
+=\nabla_i(D_t f)-\bigl[(\nabla\boldsymbol v)^T\nabla f\bigr]_i.
+\end{equation}
+写成矢量形式就是
+\begin{equation}
+D_t\nabla f=\nabla(D_t f)-(\nabla\boldsymbol v)^T\nabla f.
+\end{equation}
+
+对 \(\boldsymbol v=\nabla\phi-\theta\nabla s\) 取物质导数：
+\begin{equation}
+D_t\boldsymbol v
+=\nabla(D_t\phi)-(D_t\theta)\nabla s-\theta D_t\nabla s.
+\end{equation}
+利用 \(D_t s=0\) 以及上式，有
+\begin{equation}
+D_t\nabla s=\nabla(D_t s)-(\nabla\boldsymbol v)^T\nabla s
+=-(\nabla\boldsymbol v)^T\nabla s.
+\end{equation}
+再代入 \(D_t\phi=\frac12|\boldsymbol v|^2-h\) 和 \(D_t\theta=-T\)，得到
+\begin{equation}
 \begin{aligned}
 D_t\boldsymbol v
 &=
-\nabla(D_t\phi)-(D_t\theta)\nabla s-\theta D_t\nabla s\\
+\nabla\left(\frac12|\boldsymbol v|^2-h\right)+T\nabla s
++\theta(\nabla\boldsymbol v)^T\nabla s
+-(\nabla\boldsymbol v)^T\nabla\phi\\
 &=
 \nabla\left(\frac12|\boldsymbol v|^2-h\right)+T\nabla s
 -(\nabla\boldsymbol v)^T(\nabla\phi-\theta\nabla s)\\
 &=
-\nabla\left(\frac12|\boldsymbol v|^2-h\right)+T\nabla s-\nabla\left(\frac12|\boldsymbol v|^2\right)\\
-&=-\nabla h+T\nabla s.
+\nabla\left(\frac12|\boldsymbol v|^2-h\right)+T\nabla s
+-(\nabla\boldsymbol v)^T\boldsymbol v.
 \end{aligned}
-\]
-又由热力学关系
-\[
+\end{equation}
+而
+\begin{equation}
+(\nabla\boldsymbol v)^T\boldsymbol v
+=\nabla\left(\frac12|\boldsymbol v|^2\right),
+\end{equation}
+所以
+\begin{equation}
+D_t\boldsymbol v=-\nabla h+T\nabla s.
+\end{equation}
+又由焓的热力学关系
+\begin{equation}
 dh=T\,ds+\frac{1}{\rho}\,dp,
-\]
-有
-\[
+\end{equation}
+取梯度得到
+\begin{equation}
 \nabla h=T\nabla s+\frac{1}{\rho}\nabla p.
-\]
-因此
-\[
+\end{equation}
+代入上式即得
+\begin{equation}
 D_t\boldsymbol v=-\frac{1}{\rho}\nabla p,
-\]
-即
-\[
+\end{equation}
+也就是
+\begin{equation}
 \partial_t\boldsymbol v+(\boldsymbol v\cdot\nabla)\boldsymbol v
 =-\frac{1}{\rho}\nabla p.
-\]
+\end{equation}
+这说明在理想流体中，单位质量流体元的加速度完全由压强梯度决定：流体从高压区被推向低压区，而内能中由密度变化产生的项恰好组合成压强梯度。
 
-4. 理想流体方程组
+\subsection{理想流体方程组}
 
-综合得到欧拉图像下的理想流体方程：
-\[
+综合质量守恒、动量方程、熵守恒和状态方程，得到欧拉图像下的理想流体方程：
+\begin{equation}
 \boxed{
 \begin{aligned}
 &\partial_t\rho+\nabla\cdot(\rho\boldsymbol v)=0,\\[1mm]
@@ -412,25 +649,18 @@ D_t\boldsymbol v=-\frac{1}{\rho}\nabla p,
 &\partial_t s+\boldsymbol v\cdot\nabla s=0,\\[1mm]
 &p=p(\rho,s).
 \end{aligned}}
-\]
-若流体正压，则 \(p=p(\rho)\)，此时熵方程可不再独立写出。该结果与从拉格朗日图像变分得到的结果完全一致。
-
-% 连续性方程
-% \begin{equation}
-%     \frac{\partial\rho}{\partial t}+ \nabla\cdot(\rho\uf)=0
-% \end{equation}
-% \section{流体静力学}
-% \begin{equation}
-%     \nabla p = \rho \boldsymbol{f}
-% \end{equation}
-% \section{理想流体动力学}
-% \begin{equation}
-%     \nabla\cdot\uf = 0
-% \end{equation}
-Euler-equations
-\begin{equation}
-    \rho \left( \frac{\partial\uf}{\partial t}+ (\uf\cdot\nabla)\uf \right) = -\nabla p + \rho\boldsymbol{f}
 \end{equation}
+关于正压情形需要说明其适用范围。若 \(p=p(\rho)\)，熵不再决定压强，但这并不意味着可以从 Clebsch 表示中直接删去 \(\theta\)。由
+\begin{equation}
+\boldsymbol v=\nabla\phi-\theta\nabla s
+\end{equation}
+取旋度可得
+\begin{equation}
+\nabla\times\boldsymbol v=-\nabla\theta\times\nabla s.
+\end{equation}
+因此单个 Clebsch 对 \((\phi,\theta)\) 配合熵 \(s\) 只能表示一类特殊的有旋流动：其涡量由 \(\nabla\theta\) 与 \(\nabla s\) 的叉积给出。一般有旋的正压流动需要额外的 Clebsch 势对，或直接采用上面更一般的拉格朗日图像。若流动无旋，则可取 \(\theta=0\)，此时 \(\boldsymbol v=\nabla\phi\)，速度场是标量势的梯度。
+
+这套欧拉图像变分得到的结果与拉格朗日图像变分得到的理想流体方程完全一致。若存在单位质量外力 \(\boldsymbol f\)，只需在动量方程右端再加上 \(\boldsymbol f\)。
 
 \section{流体静力学}
 \label{sec:hydrostatics}
